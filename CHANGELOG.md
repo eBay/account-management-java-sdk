@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.4.0 (12/16/2026)
+
+**Breaking changes**
+- The following operations were removed from `EBayGraphQLClient`:
+  - `userAsync`
+
 ## 0.3.0 (11/26/2026)
 
 ### Added

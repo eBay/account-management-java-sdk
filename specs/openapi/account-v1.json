@@ -23,15 +23,11 @@
       }
     }
   ],
-  "security": [
-    {}
-  ],
+  "security": [{}],
   "paths": {
     "/custom_policy/": {
       "get": {
-        "tags": [
-          "custom_policy"
-        ],
+        "tags": ["custom_policy"],
         "description": "This method retrieves the list of custom policies defined for a seller's account. To limit the returned custom policies, specify the <b>policy_types</b> query parameter.",
         "operationId": "getCustomPolicies",
         "parameters": [
@@ -110,9 +106,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "custom_policy"
-        ],
+        "tags": ["custom_policy"],
         "description": "This method creates a new custom policy that specifies the seller's terms for complying with local governmental regulations. Each Custom Policy targets a <b>policyType</b>. Multiple policies may be created as using the following custom policy types:<ul><li>PRODUCT_COMPLIANCE: Product Compliance policies disclose product information as required for regulatory compliance. <br/><br/><span class=\"tablenote\"><strong>Note:</strong> A maximum of 60 Product Compliance policies per seller may be created.</span></li><li>TAKE_BACK: Takeback policies describe the seller's legal obligation to take back a previously purchased item when the buyer purchases a new one. <br/><br/><span class=\"tablenote\"><strong>Note:</strong> A maximum of 18 Takeback policies per seller may be created.</span></li></ul>A successful create policy call returns an HTTP status code of <b>201 Created</b> with the system-generated policy ID included in the Location response header.",
         "operationId": "createCustomPolicy",
         "parameters": [
@@ -238,18 +232,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/custom_policy/{custom_policy_id}": {
       "get": {
-        "tags": [
-          "custom_policy"
-        ],
+        "tags": ["custom_policy"],
         "description": "This method retrieves the custom policy specified by the <b>custom_policy_id</b> path parameter.",
         "operationId": "getCustomPolicy",
         "parameters": [
@@ -338,9 +328,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "custom_policy"
-        ],
+        "tags": ["custom_policy"],
         "description": "This method updates an existing custom policy specified by the <b>custom_policy_id</b> path parameter. Since this method overwrites the policy's <b>name</b>, <b>label</b>, and <b>description</b> fields, always include the complete and current text of all three policy fields in the request payload, even if they are not being updated.<br/> <br/>For example, the value for the <b>label</b> field is to be updated, but the <b>name</b> and <b>description</b> values will remain unchanged. The existing <b>name</b> and <b>description</b> values, as they are defined in the current policy, must also be passed in. <br/><br/>A successful policy update call returns an HTTP status code of <b>204 No Content</b>.",
         "operationId": "updateCustomPolicy",
         "parameters": [
@@ -472,18 +460,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/fulfillment_policy/": {
       "post": {
-        "tags": [
-          "fulfillment_policy"
-        ],
+        "tags": ["fulfillment_policy"],
         "description": "This method creates a new fulfillment policy for an eBay marketplace where the policy encapsulates seller's terms for fulfilling item purchases. Fulfillment policies include the shipment options that the seller offers to buyers.  <br><br>A successful request returns the <b>getFulfillmentPolicy</b> URI to the new policy in the <b>Location</b> response header and the ID for the new policy is returned in the response payload.  <p class=\"tablenote\"><b>Tip:</b> For details on creating and using the business policies supported by the Account API, see <a href=\"/api-docs/sell/static/seller-accounts/business-policies.html\">eBay business policies</a>.</p>",
         "operationId": "createFulfillmentPolicy",
         "parameters": [
@@ -603,18 +587,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/fulfillment_policy/{fulfillmentPolicyId}": {
       "get": {
-        "tags": [
-          "fulfillment_policy"
-        ],
+        "tags": ["fulfillment_policy"],
         "description": "This method retrieves the complete details of a fulfillment policy. Supply the ID of the policy you want to retrieve using the <b>fulfillmentPolicyId</b> path parameter.",
         "operationId": "getFulfillmentPolicy",
         "parameters": [
@@ -708,9 +688,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "fulfillment_policy"
-        ],
+        "tags": ["fulfillment_policy"],
         "description": "This method updates an existing fulfillment policy. Specify the policy you want to update using the <b>fulfillment_policy_id</b> path parameter. Supply a complete policy payload with the updates you want to make; this call overwrites the existing policy with the new details specified in the payload.",
         "operationId": "updateFulfillmentPolicy",
         "parameters": [
@@ -846,16 +824,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "fulfillment_policy"
-        ],
+        "tags": ["fulfillment_policy"],
         "description": "This method deletes a fulfillment policy. Supply the ID of the policy you want to delete in the <b>fulfillmentPolicyId</b> path parameter.",
         "operationId": "deleteFulfillmentPolicy",
         "parameters": [
@@ -980,18 +954,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/fulfillment_policy": {
       "get": {
-        "tags": [
-          "fulfillment_policy"
-        ],
+        "tags": ["fulfillment_policy"],
         "description": "This method retrieves all the fulfillment policies configured for the marketplace you specify using the <code>marketplace_id</code> query parameter.",
         "operationId": "getFulfillmentPolicies",
         "parameters": [
@@ -1091,9 +1061,7 @@
     },
     "/fulfillment_policy/get_by_policy_name": {
       "get": {
-        "tags": [
-          "fulfillment_policy"
-        ],
+        "tags": ["fulfillment_policy"],
         "description": "This method retrieves the details for a specific fulfillment policy. In the request, supply both the policy <code>name</code> and its associated <code>marketplace_id</code> as query parameters.",
         "operationId": "getFulfillmentPolicyByName",
         "parameters": [
@@ -1202,9 +1170,7 @@
     },
     "/payment_policy": {
       "get": {
-        "tags": [
-          "payment_policy"
-        ],
+        "tags": ["payment_policy"],
         "description": "This method retrieves all the payment business policies configured for the marketplace you specify using the <code>marketplace_id</code> query parameter.",
         "operationId": "getPaymentPolicies",
         "parameters": [
@@ -1297,9 +1263,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "payment_policy"
-        ],
+        "tags": ["payment_policy"],
         "description": "This method creates a new payment policy where the policy encapsulates seller's terms for order payments. <br><br>A successful request returns the <b>getPaymentPolicy</b> URI to the new policy in the <b>Location</b> response header and the ID for the new policy is returned in the response payload.  <p class=\"tablenote\"><b>Tip:</b> For details on creating and using the business policies supported by the Account API, see <a href=\"/api-docs/sell/static/seller-accounts/business-policies.html\">eBay business policies</a>.</p>",
         "operationId": "createPaymentPolicy",
         "parameters": [
@@ -1419,18 +1383,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/payment_policy/{payment_policy_id}": {
       "get": {
-        "tags": [
-          "payment_policy"
-        ],
+        "tags": ["payment_policy"],
         "description": "This method retrieves the complete details of a payment policy. Supply the ID of the policy you want to retrieve using the <b>paymentPolicyId</b> path parameter.",
         "operationId": "getPaymentPolicy",
         "parameters": [
@@ -1524,9 +1484,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "payment_policy"
-        ],
+        "tags": ["payment_policy"],
         "description": "This method updates an existing payment policy. Specify the policy you want to update using the <b>payment_policy_id</b> path parameter. Supply a complete policy payload with the updates you want to make; this call overwrites the existing policy with the new details specified in the payload.",
         "operationId": "updatePaymentPolicy",
         "parameters": [
@@ -1662,16 +1620,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "payment_policy"
-        ],
+        "tags": ["payment_policy"],
         "description": "This method deletes a payment policy. Supply the ID of the policy you want to delete in the <b>paymentPolicyId</b> path parameter. ",
         "operationId": "deletePaymentPolicy",
         "parameters": [
@@ -1796,18 +1750,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/payment_policy/get_by_policy_name": {
       "get": {
-        "tags": [
-          "payment_policy"
-        ],
+        "tags": ["payment_policy"],
         "description": "This method retrieves the details of a specific payment policy. Supply both the policy <code>name</code> and its associated <code>marketplace_id</code> in the request query parameters.",
         "operationId": "getPaymentPolicyByName",
         "parameters": [
@@ -1916,9 +1866,7 @@
     },
     "/payments_program/{marketplace_id}/{payments_program_type}": {
       "get": {
-        "tags": [
-          "payments_program"
-        ],
+        "tags": ["payments_program"],
         "description": "<span class=\"tablenote\"><b>Note:</b> This method is no longer applicable, as all seller accounts globally have been enabled for the new eBay payment and checkout flow.</span><br>This method returns whether or not the user is opted-in to the specified payments program. Sellers opt-in to payments programs by marketplace and you use the <b>marketplace_id</b> path parameter to specify the marketplace of the status flag you want returned.",
         "operationId": "getPaymentsProgram",
         "parameters": [
@@ -2013,9 +1961,7 @@
     },
     "/payments_program/{marketplace_id}/{payments_program_type}/onboarding": {
       "get": {
-        "tags": [
-          "onboarding"
-        ],
+        "tags": ["onboarding"],
         "description": "<span class=\"tablenote\"><b>Note:</b> This method is no longer applicable, as all seller accounts globally have been enabled for the new eBay payment and checkout flow.</span><br>This method retrieves a seller's onboarding status for a payments program for a specified marketplace. The overall onboarding status of the seller and the status of each onboarding step is returned.",
         "operationId": "getPaymentsProgramOnboarding",
         "parameters": [
@@ -2110,9 +2056,7 @@
     },
     "/privilege": {
       "get": {
-        "tags": [
-          "privilege"
-        ],
+        "tags": ["privilege"],
         "description": "This method retrieves the seller's current set of privileges, including whether or not the seller's eBay registration has been completed, as well as the details of their site-wide <b>sellingLimit</b> (the amount and quantity they can sell on a given day).",
         "operationId": "getPrivileges",
         "responses": {
@@ -2168,9 +2112,7 @@
     },
     "/program/get_opted_in_programs": {
       "get": {
-        "tags": [
-          "program"
-        ],
+        "tags": ["program"],
         "description": "This method gets a list of the seller programs that the seller has opted-in to.",
         "operationId": "getOptedInPrograms",
         "responses": {
@@ -2250,9 +2192,7 @@
     },
     "/program/opt_in": {
       "post": {
-        "tags": [
-          "program"
-        ],
+        "tags": ["program"],
         "description": "This method opts the seller in to an eBay seller program. Refer to the <a href=\"/develop/api/sell/account_api_v1#sell-account_api_v1-program-optintoprogram.programtypeenum\" target=\"_blank\">ProgramTypeEnum</a> for information about available eBay seller programs.<br><br><span class=\"tablenote\"><b>Note:</b> It can take up to 24-hours for eBay to process your request to opt-in to a Seller Program. Use the <a href=\"/develop/api/sell/account_api_v1#sell-account_api_v1-program-getoptedinprograms\" target=\"_blank\">getOptedInPrograms</a> call to check the status of your request after the processing period has passed.</span>",
         "operationId": "optInToProgram",
         "parameters": [
@@ -2364,18 +2304,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/program/opt_out": {
       "post": {
-        "tags": [
-          "program"
-        ],
+        "tags": ["program"],
         "description": "This method opts the seller out of a seller program in which they are currently opted in to. A seller can retrieve a list of the seller programs they are opted-in to using the <b>getOptedInPrograms</b> method.",
         "operationId": "optOutOfProgram",
         "parameters": [
@@ -2483,18 +2419,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/rate_table": {
       "get": {
-        "tags": [
-          "rate_table"
-        ],
+        "tags": ["rate_table"],
         "description": "This method retrieves a seller's <i>shipping rate tables</i> for the country specified in the <b>country_code</b> query parameter. If you call this method without specifying a country code, the call returns all of the seller's shipping rate tables.  <br><br>The method's response includes a <b>rateTableId</b> for each table defined by the seller. This <b>rateTableId</b> value is used in add/revise item call or in create/update fulfillment business policy call to specify the shipping rate table to use for that policy's domestic or international shipping options. <br><br>This call currently supports getting rate tables related to the following marketplaces: United States, Canada, United Kingdom, Germany, Australia, France, Italy, and Spain.  <span class=\"tablenote\"><b>Note:</b> Rate tables created with the Trading API might not have been assigned a <b>rateTableId</b> at the time of their creation. This method can assign and return <b>rateTableId</b> values for rate tables with missing IDs if you make a request using the <b>country_code</b> where the seller has defined rate tables.</span>  <br><br>Sellers can define up to 40 shipping rate tables for their account, which lets them set up different rate tables for each of the marketplaces they sell into. Go to <a href=\"https://www.ebay.com/ship/rt \">Shipping rate tables</a> in  <b>My eBay</b> to create and update rate tables.",
         "operationId": "getRateTables",
         "parameters": [
@@ -2570,9 +2502,7 @@
     },
     "/return_policy": {
       "get": {
-        "tags": [
-          "return_policy"
-        ],
+        "tags": ["return_policy"],
         "description": "This method retrieves all the return policies configured for the marketplace you specify using the <code>marketplace_id</code> query parameter.",
         "operationId": "getReturnPolicies",
         "parameters": [
@@ -2670,9 +2600,7 @@
         ]
       },
       "post": {
-        "tags": [
-          "return_policy"
-        ],
+        "tags": ["return_policy"],
         "description": "This method creates a new return policy where the policy encapsulates seller's terms for returning items.  <br><br>Each policy targets a specific marketplace, and you can create multiple policies for each marketplace. Return policies are not applicable to motor-vehicle listings.<br><br>A successful request returns the <b>getReturnPolicy</b> URI to the new policy in the <b>Location</b> response header and the ID for the new policy is returned in the response payload.  <p class=\"tablenote\"><b>Tip:</b> For details on creating and using the business policies supported by the Account API, see <a href=\"/api-docs/sell/static/seller-accounts/business-policies.html\">eBay business policies</a>.</p>",
         "operationId": "createReturnPolicy",
         "parameters": [
@@ -2782,18 +2710,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/return_policy/{return_policy_id}": {
       "get": {
-        "tags": [
-          "return_policy"
-        ],
+        "tags": ["return_policy"],
         "description": "This method retrieves the complete details of the return policy specified by the <b>returnPolicyId</b> path parameter.",
         "operationId": "getReturnPolicy",
         "parameters": [
@@ -2887,9 +2811,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "return_policy"
-        ],
+        "tags": ["return_policy"],
         "description": "This method updates an existing return policy. Specify the policy you want to update using the <b>return_policy_id</b> path parameter. Supply a complete policy payload with the updates you want to make; this call overwrites the existing policy with the new details specified in the payload.",
         "operationId": "updateReturnPolicy",
         "parameters": [
@@ -3020,16 +2942,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "return_policy"
-        ],
+        "tags": ["return_policy"],
         "description": "This method deletes a return policy. Supply the ID of the policy you want to delete in the <b>returnPolicyId</b> path parameter.",
         "operationId": "deleteReturnPolicy",
         "parameters": [
@@ -3149,18 +3067,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/return_policy/get_by_policy_name": {
       "get": {
-        "tags": [
-          "return_policy"
-        ],
+        "tags": ["return_policy"],
         "description": "This method retrieves the details of a specific return policy. Supply both the policy <code>name</code> and its associated <code>marketplace_id</code> in the request query parameters.",
         "operationId": "getReturnPolicyByName",
         "parameters": [
@@ -3269,9 +3183,7 @@
     },
     "/bulk_create_or_replace_sales_tax": {
       "post": {
-        "tags": [
-          "sales_tax"
-        ],
+        "tags": ["sales_tax"],
         "description": "This method creates or updates multiple sales-tax table entries.<br><br><i>Sales-tax tables</i> can be set up for countries that support different <i>tax jurisdictions</i>.<br><br><span class=\"tablenote\"><b>Note:</b> Sales-tax tables are only available for the US (EBAY_US) and Canada (EBAY_CA) marketplaces.</span><br>Each sales-tax table entry comprises the following parameters:<ul><li><code>countryCode</code></li><li><code>jurisdictionId</code></li><li><code>salesTaxPercentage</code></li><li><code>shippingAndHandlingTaxed</code></li></ul><br>Valid jurisdiction IDs are retrieved using <b><a href=\"/develop/api/sell/metadata_api#sell-metadata_api-country-getsalestaxjurisdictions\" target=\"_blank\">getSalesTaxJurisdictions</a></b> in the Metadata API.<br><br>For details about using this call, refer to <a href=\"/api-docs/sell/static/seller-accounts/tax-tables.html\">Establishing sales-tax tables</a>.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> In the US, eBay now calculates, collects, and remits sales tax to the proper taxing authorities in all 50 states and Washington, DC. Sellers can no longer specify sales-tax rates for these jurisdictions using a tax table.<br><br>However, sellers may continue to use a sales-tax table to set rates for the following US territories:<ul><li>American Samoa (AS)</li><li>Guam (GU)</li><li>Northern Mariana Islands (MP)</li><li>Palau (PW)</li><li>US Virgin Islands (VI)</li></ul>For additional information, refer to <a href=\"https://www.ebay.com/help/selling/fees-credits-invoices/taxes-import-charges?id=4121 \" target=\"_blank\">Taxes and import charges</a>.</p></div>",
         "operationId": "bulkCreateOrReplaceSalesTax",
         "requestBody": {
@@ -3358,18 +3270,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/sales_tax/{countryCode}/{jurisdictionId}": {
       "get": {
-        "tags": [
-          "sales_tax"
-        ],
+        "tags": ["sales_tax"],
         "description": "This call retrieves the current sales-tax table entry for a specific tax jurisdiction. Specify the jurisdiction to retrieve using the <b>countryCode</b> and <b>jurisdictionId</b> path parameters. All four response fields will be returned if a sales-tax entry exists for the tax jurisdiction. Otherwise, the response will be returned as empty.<br><br><span class=\"tablenote\"><b>Note:</b> Sales-tax tables are only available for the US (EBAY_US) and Canada (EBAY_CA) marketplaces.</span><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> In the US, eBay now calculates, collects, and remits sales tax to the proper taxing authorities in all 50 states and Washington, DC. Sellers can no longer specify sales-tax rates for these jurisdictions using a tax table.<br><br>However, sellers may continue to use a sales-tax table to set rates for the following US territories:<ul><li>American Samoa (AS)</li><li>Guam (GU)</li><li>Northern Mariana Islands (MP)</li><li>Palau (PW)</li><li>US Virgin Islands (VI)</li></ul>For additional information, refer to <a href=\"https://www.ebay.com/help/selling/fees-credits-invoices/taxes-import-charges?id=4121 \" target=\"_blank\">Taxes and import charges</a>.</p></div>",
         "operationId": "getSalesTax",
         "parameters": [
@@ -3487,9 +3395,7 @@
         ]
       },
       "put": {
-        "tags": [
-          "sales_tax"
-        ],
+        "tags": ["sales_tax"],
         "description": "This method creates or updates a sales-tax table entry for a jurisdiction. Specify the tax table entry you want to configure using the two path parameters: <b>countryCode</b> and <b>jurisdictionId</b>.  <br><br>A tax table entry for a jurisdiction is comprised of two fields: one for the jurisdiction's sales-tax rate and another that's a boolean value indicating whether or not shipping and handling are taxed in the jurisdiction.<br><br>You can set up <i>sales-tax tables</i> for countries that support different <i>tax jurisdictions</i>.<br><br><span class=\"tablenote\"><b>Note:</b> Sales-tax tables are only available for the US (EBAY_US) and Canada (EBAY_CA) marketplaces.</span><br>Retrieve valid jurisdiction IDs using <b><a href=\"/develop/api/sell/metadata_api#sell-metadata_api-country-getsalestaxjurisdictions\" target=\"_blank\">getSalesTaxJurisdictions</a></b> in the Metadata API.<br><br>For details about using this call, refer to <a href=\"/api-docs/sell/static/seller-accounts/tax-tables.html\">Establishing sales-tax tables</a>.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> In the US, eBay now calculates, collects, and remits sales tax to the proper taxing authorities in all 50 states and Washington, DC. Sellers can no longer specify sales-tax rates for these jurisdictions using a tax table.<br><br>However, sellers may continue to use a sales-tax table to set rates for the following US territories:<ul><li>American Samoa (AS)</li><li>Guam (GU)</li><li>Northern Mariana Islands (MP)</li><li>Palau (PW)</li><li>US Virgin Islands (VI)</li></ul>For additional information, refer to <a href=\"https://www.ebay.com/help/selling/fees-credits-invoices/taxes-import-charges?id=4121 \" target=\"_blank\">Taxes and import charges</a>.</p></div>",
         "operationId": "createOrReplaceSalesTax",
         "parameters": [
@@ -3615,16 +3521,12 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       },
       "delete": {
-        "tags": [
-          "sales_tax"
-        ],
+        "tags": ["sales_tax"],
         "description": "This call deletes a sales-tax table entry for a jurisdiction. Specify the jurisdiction to delete using the <b>countryCode</b> and <b>jurisdictionId</b> path parameters.<br><br><span class=\"tablenote\"><b>Note:</b> Sales-tax tables are only available for the US (EBAY_US) and Canada (EBAY_CA) marketplaces.</span>",
         "operationId": "deleteSalesTax",
         "parameters": [
@@ -3724,18 +3626,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ]
       }
     },
     "/sales_tax": {
       "get": {
-        "tags": [
-          "sales_tax"
-        ],
+        "tags": ["sales_tax"],
         "description": "Use this call to retrieve all sales tax table entries that the seller has defined for a specific country. All four response fields will be returned for each tax jurisdiction that matches the search criteria. If no sales tax rates are defined for the specified, a <code>204 No Content</code> status code is returned with no response payload.<br><br><span class=\"tablenote\"><b>Note:</b> Sales-tax tables are only available for the US (EBAY_US) and Canada (EBAY_CA) marketplaces.</span><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> In the US, eBay now calculates, collects, and remits sales tax to the proper taxing authorities in all 50 states and Washington, DC. Sellers can no longer specify sales-tax rates for these jurisdictions using a tax table.<br><br>However, sellers may continue to use a sales-tax table to set rates for the following US territories:<ul><li>American Samoa (AS)</li><li>Guam (GU)</li><li>Northern Mariana Islands (MP)</li><li>Palau (PW)</li><li>US Virgin Islands (VI)</li></ul>For additional information, refer to <a href=\"https://www.ebay.com/help/selling/fees-credits-invoices/taxes-import-charges?id=4121 \" target=\"_blank\">Taxes and import charges</a>.</p></div>",
         "operationId": "getSalesTaxes",
         "parameters": [
@@ -3821,9 +3719,7 @@
     },
     "/subscription": {
       "get": {
-        "tags": [
-          "subscription"
-        ],
+        "tags": ["subscription"],
         "description": "This method retrieves a list of subscriptions associated with the seller account.",
         "operationId": "getSubscription",
         "parameters": [
@@ -3913,9 +3809,7 @@
     },
     "/kyc": {
       "get": {
-        "tags": [
-          "kyc"
-        ],
+        "tags": ["kyc"],
         "description": "<span class=\"tablenote\"><b>Note:</b> This method was originally created to see which onboarding requirements were still pending for sellers being onboarded for eBay managed payments, but now that all seller accounts are onboarded globally, this method should now just return an empty payload with a <code>204 No Content</code> HTTP status code. </span>",
         "operationId": "getKYC",
         "responses": {
@@ -3990,9 +3884,7 @@
     },
     "/advertising_eligibility": {
       "get": {
-        "tags": [
-          "advertising_eligibility"
-        ],
+        "tags": ["advertising_eligibility"],
         "description": "This method allows developers to check the seller eligibility status for eBay advertising programs.",
         "operationId": "getAdvertisingEligibility",
         "parameters": [
@@ -4154,9 +4046,7 @@
             ]
           },
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account.readonly"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account.readonly"]
           }
         ]
       }
@@ -4167,11 +4057,7 @@
       "AdvertisingProgramEnum": {
         "type": "string",
         "description": "An enumerated type that defines the eBay advertising program for which a seller may be eligible. | - **PROMOTED_LISTINGS_STANDARD**: This value indicates that the eBay advertising program is Promoted Listings general campaign strategy (formerly Promoted Listings Standard (PLS)). - **PROMOTED_LISTINGS_ADVANCED**: This value indicates that the eBay advertising program is Promoted listings priority campaign strategy (formerly Promoted Listings Advanced (PLA)). - **OFFSITE_ADS**: This value indicates that the eBay advertising program is Promoted Listings Promoted Offsite (formerly Offsite Ads).",
-        "enum": [
-          "PROMOTED_LISTINGS_STANDARD",
-          "PROMOTED_LISTINGS_ADVANCED",
-          "OFFSITE_ADS"
-        ]
+        "enum": ["PROMOTED_LISTINGS_STANDARD", "PROMOTED_LISTINGS_ADVANCED", "OFFSITE_ADS"]
       },
       "Amount": {
         "type": "object",
@@ -4201,9 +4087,7 @@
       },
       "CategoryType": {
         "type": "object",
-        "required": [
-          "name"
-        ],
+        "required": ["name"],
         "properties": {
           "default": {
             "type": "boolean",
@@ -4219,19 +4103,11 @@
       "CategoryTypeEnum": {
         "type": "object",
         "description": "An enum type that describes the category type (motor vehicles or non-motor vehicles). | - **MOTORS_VEHICLES**: This values indicates that the business policy applies to motor vehicle listings. - **ALL_EXCLUDING_MOTORS_VEHICLES**: This values indicates that the business policy applies to all listings besides motor vehicle listings.",
-        "enum": [
-          "MOTORS_VEHICLES",
-          "ALL_EXCLUDING_MOTORS_VEHICLES"
-        ]
+        "enum": ["MOTORS_VEHICLES", "ALL_EXCLUDING_MOTORS_VEHICLES"]
       },
       "CompactCustomPolicyResponse": {
         "type": "object",
-        "required": [
-          "customPolicyId",
-          "label",
-          "name",
-          "policyType"
-        ],
+        "required": ["customPolicyId", "label", "name", "policyType"],
         "properties": {
           "customPolicyId": {
             "type": "string",
@@ -4670,13 +4546,7 @@
       },
       "CustomPolicy": {
         "type": "object",
-        "required": [
-          "customPolicyId",
-          "description",
-          "label",
-          "name",
-          "policyType"
-        ],
+        "required": ["customPolicyId", "description", "label", "name", "policyType"],
         "properties": {
           "customPolicyId": {
             "type": "string",
@@ -4703,12 +4573,7 @@
       },
       "CustomPolicyCreateRequest": {
         "type": "object",
-        "required": [
-          "description",
-          "label",
-          "name",
-          "policyType"
-        ],
+        "required": ["description", "label", "name", "policyType"],
         "properties": {
           "description": {
             "type": "string",
@@ -4731,11 +4596,7 @@
       },
       "CustomPolicyRequest": {
         "type": "object",
-        "required": [
-          "description",
-          "label",
-          "name"
-        ],
+        "required": ["description", "label", "name"],
         "properties": {
           "description": {
             "type": "string",
@@ -4755,9 +4616,7 @@
       "CustomPolicyResponse": {
         "type": "object",
         "description": "The response payload for requests that return a list of custom policies.",
-        "required": [
-          "customPolicies"
-        ],
+        "required": ["customPolicies"],
         "properties": {
           "customPolicies": {
             "type": "array",
@@ -4798,10 +4657,7 @@
       "CustomPolicyTypeEnum": {
         "type": "object",
         "description": "An enumeration type that defines the supported types of Custom Policies. | - **PRODUCT_COMPLIANCE**: This enumeration value indicates that the custom policy is a product compliance policy. - **TAKE_BACK**: This enumeration value indicates that the custom policy is a product takeback policy.",
-        "enum": [
-          "PRODUCT_COMPLIANCE",
-          "TAKE_BACK"
-        ]
+        "enum": ["PRODUCT_COMPLIANCE", "TAKE_BACK"]
       },
       "Deposit": {
         "type": "object",
@@ -4827,11 +4683,7 @@
       "DetailsType": {
         "type": "object",
         "description": "This enumerated type lists the types of details that may be needed for a KYC check. | - **COMPANY_DETAILS**: This enumeration value indicates that the seller is required to provide information about their company. More information about the check is shown in the <strong>detailMessage</strong> and other applicable, corresponding fields. - **INDIVIDUAL_DETAILS**: This enumeration value indicates that the seller is required to provide personal information. More information about the check is shown in the <strong>detailMessage</strong> and other applicable, corresponding fields. - **BANK_DETAILS**: This enumeration value indicates that the seller is required to provide information about their bank. More information about the check is shown in the <strong>detailMessage</strong> and other applicable, corresponding fields.",
-        "enum": [
-          "COMPANY_DETAILS",
-          "INDIVIDUAL_DETAILS",
-          "BANK_DETAILS"
-        ]
+        "enum": ["COMPANY_DETAILS", "INDIVIDUAL_DETAILS", "BANK_DETAILS"]
       },
       "Error": {
         "type": "object",
@@ -5038,11 +4890,7 @@
       },
       "FulfillmentPolicyRequest": {
         "type": "object",
-        "required": [
-          "categoryTypes",
-          "marketplaceId",
-          "name"
-        ],
+        "required": ["categoryTypes", "marketplaceId", "name"],
         "properties": {
           "categoryTypes": {
             "type": "array",
@@ -5099,10 +4947,7 @@
       },
       "FulfillmentPolicyResponse": {
         "type": "object",
-        "required": [
-          "fulfillmentPolicies",
-          "total"
-        ],
+        "required": ["fulfillmentPolicies", "total"],
         "properties": {
           "fulfillmentPolicies": {
             "type": "array",
@@ -5252,12 +5097,7 @@
       "PaymentInstrumentBrandEnum": {
         "type": "object",
         "description": "An enumerated type defining the supported credit card brand names. <br><br> <span class=\"tablenote\"><b>Note</b>: This enumeration type and the values defined in it are no longer applicable, since eBay now controls all electronic payment methods available for a marketplace, and a seller never has to specify any electronic payment methods. </span> | - **AMERICAN_EXPRESS**: American Express card - **DISCOVER**: Discover card - **MASTERCARD**: MasterCard - **VISA**: Visa card",
-        "enum": [
-          "AMERICAN_EXPRESS",
-          "DISCOVER",
-          "MASTERCARD",
-          "VISA"
-        ]
+        "enum": ["AMERICAN_EXPRESS", "DISCOVER", "MASTERCARD", "VISA"]
       },
       "PaymentMethod": {
         "type": "object",
@@ -5363,11 +5203,7 @@
       },
       "PaymentPolicyRequest": {
         "type": "object",
-        "required": [
-          "categoryTypes",
-          "marketplaceId",
-          "name"
-        ],
+        "required": ["categoryTypes", "marketplaceId", "name"],
         "properties": {
           "categoryTypes": {
             "type": "array",
@@ -5416,10 +5252,7 @@
       },
       "PaymentPolicyResponse": {
         "type": "object",
-        "required": [
-          "paymentPolicies",
-          "total"
-        ],
+        "required": ["paymentPolicies", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -5460,10 +5293,7 @@
       },
       "PaymentsProgramOnboardingResponse": {
         "type": "object",
-        "required": [
-          "onboardingStatus",
-          "steps"
-        ],
+        "required": ["onboardingStatus", "steps"],
         "properties": {
           "onboardingStatus": {
             "description": "This enumeration value indicates the eligibility of payment onboarding for the registered site.",
@@ -5482,21 +5312,12 @@
       "PaymentsProgramOnboardingStatus": {
         "type": "object",
         "description": "This enumeration value indicates the eligibility of payment onboarding for the registered site. | - **ELIGIBLE_TO_ONBOARD**: This enumeration value indicates that the seller can start or continue the onboarding process. When starting the onboarding process, the first step in the registration process is returned in the steps array with a <strong>status</strong> of <code>NOT_STARTED<code>. A link in the webUrl field opens a page for the seller to complete the first step. When the seller has completed all steps, the payments capability becomes available to the seller. - **NOT_ELIGIBLE**: This enumeration value indicates that the seller's marketplace supports eBay managed payments, but the seller is not yet eligible. Eligibility is determined by eBay daily. Check onboardingStatus regularly. - **PREBOARDED**: This enumeration value indicates that the seller has completed all the necessary onboarding steps for eBay managed payments. The seller must wait for eBay to activate eBay managed payments for their account. - **ONBOARDED**: This enumeration value indicates that the seller is fully onboarded and that eBay managed payments has been activated on the seller's account.",
-        "enum": [
-          "ELIGIBLE_TO_ONBOARD",
-          "NOT_ELIGIBLE",
-          "PREBOARDED",
-          "ONBOARDED"
-        ]
+        "enum": ["ELIGIBLE_TO_ONBOARD", "NOT_ELIGIBLE", "PREBOARDED", "ONBOARDED"]
       },
       "PaymentsProgramOnboardingStepStatus": {
         "type": "object",
         "description": "This enumeration value indicates the status of the present onboarding step. | - **NOT_STARTED**: This enumeration value indicates that the present step has not started. - **IN_PROGRESS**: This enumeration value indicates that the present step has started but has not completed. - **COMPLETED**: This enumeration value indicates that the present step has completed.",
-        "enum": [
-          "NOT_STARTED",
-          "IN_PROGRESS",
-          "COMPLETED"
-        ]
+        "enum": ["NOT_STARTED", "IN_PROGRESS", "COMPLETED"]
       },
       "PaymentsProgramOnboardingSteps": {
         "type": "object",
@@ -5518,12 +5339,7 @@
       },
       "PaymentsProgramResponse": {
         "type": "object",
-        "required": [
-          "marketplaceId",
-          "paymentsProgramType",
-          "status",
-          "wasPreviouslyOptedIn"
-        ],
+        "required": ["marketplaceId", "paymentsProgramType", "status", "wasPreviouslyOptedIn"],
         "properties": {
           "marketplaceId": {
             "description": "The ID of the eBay marketplace to which the payment program applies.",
@@ -5547,23 +5363,16 @@
       "PaymentsProgramStatus": {
         "type": "object",
         "description": "This enumerated type defines the different possible statuses relating to whether or not a seller is opted-in to a payments program. | - **OPTED_IN**: Status indicating the seller is opted-in to the associated payment program. - **NOT_OPTED_IN**: Status indicating the seller is not opted-in to the associated payment program.",
-        "enum": [
-          "OPTED_IN",
-          "NOT_OPTED_IN"
-        ]
+        "enum": ["OPTED_IN", "NOT_OPTED_IN"]
       },
       "PaymentsProgramType": {
         "type": "object",
         "description": "This enumerated type defines the supported payment programs. | - **EBAY_PAYMENTS**: This value indicates the eBay-managed payments program.",
-        "enum": [
-          "EBAY_PAYMENTS"
-        ]
+        "enum": ["EBAY_PAYMENTS"]
       },
       "Program": {
         "type": "object",
-        "required": [
-          "programType"
-        ],
+        "required": ["programType"],
         "properties": {
           "programType": {
             "description": "The seller program to opt in to when part of an <b>optInToProgram</b> request, or out of when part of an  <b>optOutOfProgram</b> request. When returned in an <b>getOptedInPrograms</b> response, a separate <b>programType</b> field is returned for each seller program that the seller is opted in to.",
@@ -5575,17 +5384,11 @@
       "ProgramTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines the supported seller programs. | - **OUT_OF_STOCK_CONTROL**: If a seller's account is opted in to the out-of-stock control program, active fixed-price listings will be kept 'alive' (but not surfaced in search results) even when the quantity for the listing has been depleted to 0. This feature allows the seller to update/revise the listing with more quantity, and prevents the seller from having to relist the item. - **PARTNER_MOTORS_DEALER**: The Partner Motors Program that sellers can participate in by opting-in to the program. Sellers must be registered business users to opt-in to this program. - **SELLING_POLICY_MANAGEMENT**: If a seller's account is opted in to this program, sellers can associate business policies (payment, return policy, fulfillment) to their listings. Being opted in to business policies is a requirement for using the <strong>Inventory API</strong>.",
-        "enum": [
-          "OUT_OF_STOCK_CONTROL",
-          "PARTNER_MOTORS_DEALER",
-          "SELLING_POLICY_MANAGEMENT"
-        ]
+        "enum": ["OUT_OF_STOCK_CONTROL", "PARTNER_MOTORS_DEALER", "SELLING_POLICY_MANAGEMENT"]
       },
       "Programs": {
         "type": "object",
-        "required": [
-          "programs"
-        ],
+        "required": ["programs"],
         "properties": {
           "programs": {
             "type": "array",
@@ -5599,12 +5402,7 @@
       },
       "RateTable": {
         "type": "object",
-        "required": [
-          "countryCode",
-          "locality",
-          "name",
-          "rateTableId"
-        ],
+        "required": ["countryCode", "locality", "name", "rateTableId"],
         "properties": {
           "countryCode": {
             "description": "A two-letter <a href=\"https://www.iso.org/iso-3166-country-codes.html \" title=\"https://www.iso.org \" target=\"_blank\">ISO 3166</a> country code representing the eBay marketplace where the shipping rate table is defined.",
@@ -5627,9 +5425,7 @@
       },
       "RateTableResponse": {
         "type": "object",
-        "required": [
-          "rateTables"
-        ],
+        "required": ["rateTables"],
         "properties": {
           "rateTables": {
             "type": "array",
@@ -5658,17 +5454,12 @@
       "RecipientAccountReferenceTypeEnum": {
         "type": "object",
         "description": "<span class=\"tablenote\"><b>Note</b>: This type is no longer applicable. eBay now controls all electronic payment methods available for a marketplace, and a seller never has to specify any electronic payment methods.</span> | - **PAYPAL_EMAIL**: This is the PayPal email address of the seller.",
-        "enum": [
-          "PAYPAL_EMAIL"
-        ]
+        "enum": ["PAYPAL_EMAIL"]
       },
       "RefundMethodEnum": {
         "type": "object",
         "description": "This enumerated type defines the supported refund types for buyer returns. | - **MERCHANDISE_CREDIT**: <strong>Do not use/No longer supported.</strong> - **MONEY_BACK**: This enumeration value indicates that the buyer will get their money back (refund) for a returned item.",
-        "enum": [
-          "MERCHANDISE_CREDIT",
-          "MONEY_BACK"
-        ]
+        "enum": ["MERCHANDISE_CREDIT", "MONEY_BACK"]
       },
       "Region": {
         "type": "object",
@@ -5686,10 +5477,7 @@
       },
       "RegionSet": {
         "type": "object",
-        "required": [
-          "regionExcluded",
-          "regionIncluded"
-        ],
+        "required": ["regionExcluded", "regionIncluded"],
         "properties": {
           "regionExcluded": {
             "type": "array",
@@ -5711,21 +5499,12 @@
       "RegionTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines shipping region types.<br><span class=\"tablenote\"> <strong>Note:</strong> These enumeration values are not currently being used by fulfillment policy methods, but may be used in the future.</span> | - **COUNTRY**: A single country. - **COUNTRY_REGION**: A domestic region or special location within a country. In the US, these domestic region/special location include 'Alaska/Hawaii' and 'PO Box'. - **STATE_OR_PROVINCE**: A state or province, such as California (CA) or New York (NY) in the US, or British Columbia (BC) or Ontario (ON) in Canada. - **WORLD_REGION**: A world region, such as Europe, the Middle East, or Southeast Asia. - **WORLDWIDE**: The entire world as we know it.",
-        "enum": [
-          "COUNTRY",
-          "COUNTRY_REGION",
-          "STATE_OR_PROVINCE",
-          "WORLD_REGION",
-          "WORLDWIDE"
-        ]
+        "enum": ["COUNTRY", "COUNTRY_REGION", "STATE_OR_PROVINCE", "WORLD_REGION", "WORLDWIDE"]
       },
       "ReturnMethodEnum": {
         "type": "object",
         "description": "This enumerated type lists the return options (other than 'money back') that a seller may offer to the buyer for a return request. | - **EXCHANGE**: <strong>Do not use/No longer supported.</strong> - **REPLACEMENT**: This value indicates that the seller offers a replacement (identical) item as an alternative to 'money back' when the buyer is returning an item.",
-        "enum": [
-          "EXCHANGE",
-          "REPLACEMENT"
-        ]
+        "enum": ["EXCHANGE", "REPLACEMENT"]
       },
       "ReturnPolicy": {
         "type": "object",
@@ -5802,12 +5581,7 @@
       },
       "ReturnPolicyRequest": {
         "type": "object",
-        "required": [
-          "categoryTypes",
-          "marketplaceId",
-          "name",
-          "returnsAccepted"
-        ],
+        "required": ["categoryTypes", "marketplaceId", "name", "returnsAccepted"],
         "properties": {
           "categoryTypes": {
             "type": "array",
@@ -5869,10 +5643,7 @@
       },
       "ReturnPolicyResponse": {
         "type": "object",
-        "required": [
-          "returnPolicies",
-          "total"
-        ],
+        "required": ["returnPolicies", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -5914,10 +5685,7 @@
       "ReturnShippingCostPayerEnum": {
         "type": "object",
         "description": "This enumerated type defines who is responsible for the return shipping cost. Note that the seller is always responsible for the return shipping cost of SNAD-related returns. | - **BUYER**: Return shipping cost paid by BUYER. - **SELLER**: Return shipping cost paid by SELLER.",
-        "enum": [
-          "BUYER",
-          "SELLER"
-        ]
+        "enum": ["BUYER", "SELLER"]
       },
       "SalesTax": {
         "type": "object",
@@ -5943,10 +5711,7 @@
       },
       "SalesTaxBase": {
         "type": "object",
-        "required": [
-          "salesTaxPercentage",
-          "shippingAndHandlingTaxed"
-        ],
+        "required": ["salesTaxPercentage", "shippingAndHandlingTaxed"],
         "properties": {
           "salesTaxPercentage": {
             "type": "string",
@@ -6002,16 +5767,11 @@
       "SellerEligibilityEnum": {
         "type": "string",
         "description": "This enumerated type defines the seller eligibility status for a specified eBay advertising program. | - **ELIGIBLE**: This value indicates that the seller is eligible for the specified eBay advertising program. - **INELIGIBLE**: This value indicates that the seller is ineligible for the specified eBay advertising program.",
-        "enum": [
-          "ELIGIBLE",
-          "INELIGIBLE"
-        ]
+        "enum": ["ELIGIBLE", "INELIGIBLE"]
       },
       "SellerEligibilityMultiProgramResponse": {
         "type": "object",
-        "required": [
-          "advertisingEligibility"
-        ],
+        "required": ["advertisingEligibility"],
         "properties": {
           "advertisingEligibility": {
             "type": "array",
@@ -6025,10 +5785,7 @@
       },
       "SellerEligibilityResponse": {
         "type": "object",
-        "required": [
-          "programType",
-          "status"
-        ],
+        "required": ["programType", "status"],
         "properties": {
           "programType": {
             "description": "The eBay advertising program for which a seller may be eligible.",
@@ -6048,11 +5805,7 @@
       "SellerIneligibleReasonEnum": {
         "type": "string",
         "description": "This enumerated type defines the reason why a seller is ineligible for an eBay advertising program. | - **NOT_ENOUGH_ACTIVITY**: This value indicates that the seller is ineligible for the eBay advertising program due to lack of activity. New accounts take a few weeks to become eligible for eBay Promoted Listings. If the seller account is in good standing (Above Standard or Top Rated), the account should become eligible within a few weeks. - **NOT_IN_GOOD_STANDING**: This value indicates that the seller is ineligible for the eBay advertising program because their account is not currently in good standing. Below Standard sellers cannot use eBay advertising programs to create new campaigns or edit their existing campaigns. Existing campaigns will be paused by the system. - **RESTRICTED**: This value indicates that the seller is currently restricted from using the corresponding eBay advertising program.",
-        "enum": [
-          "NOT_ENOUGH_ACTIVITY",
-          "NOT_IN_GOOD_STANDING",
-          "RESTRICTED"
-        ]
+        "enum": ["NOT_ENOUGH_ACTIVITY", "NOT_IN_GOOD_STANDING", "RESTRICTED"]
       },
       "SellingLimit": {
         "type": "object",
@@ -6071,9 +5824,7 @@
       },
       "SellingPrivileges": {
         "type": "object",
-        "required": [
-          "sellerRegistrationCompleted"
-        ],
+        "required": ["sellerRegistrationCompleted"],
         "properties": {
           "sellerRegistrationCompleted": {
             "type": "boolean",
@@ -6317,11 +6068,7 @@
       "ShippingCostTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines the shipping cost models. | - **CALCULATED**: This value indicates that calculated shipping is used by the seller. With calculated shipping, the shipping cost varies according to the shipping location and the size and weight of the package. - **FLAT_RATE**: This value indicates that flat-rate shipping is used by the seller. With flat-rate shipping, the shipping cost will be the same for all buyers, or buyers within a specified region if the seller uses shipping rate tables. - **NOT_SPECIFIED**: This value indicates that the shipping cost type has not been specified.",
-        "enum": [
-          "CALCULATED",
-          "FLAT_RATE",
-          "NOT_SPECIFIED"
-        ]
+        "enum": ["CALCULATED", "FLAT_RATE", "NOT_SPECIFIED"]
       },
       "ShippingOption": {
         "type": "object",
@@ -6371,10 +6118,7 @@
       "ShippingOptionTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines whether the corresponding shipping service options are domestic or international shipping service options. a region that is either domestic (within the country from where the item is listed or shipped) or international (a country outside the country from where the item is listed or shipped). | - **DOMESTIC**: This value indicates that the corresponding shipping service options are domestic shipping service options. - **INTERNATIONAL**: This value indicates that the corresponding shipping service options are international shipping service options.",
-        "enum": [
-          "DOMESTIC",
-          "INTERNATIONAL"
-        ]
+        "enum": ["DOMESTIC", "INTERNATIONAL"]
       },
       "ShippingService": {
         "type": "object",
@@ -6458,10 +6202,7 @@
       },
       "SubscriptionResponse": {
         "type": "object",
-        "required": [
-          "subscriptions",
-          "total"
-        ],
+        "required": ["subscriptions", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -6494,9 +6235,7 @@
       "SubscriptionTypeEnum": {
         "type": "object",
         "description": "This enumerated type defines the types of subscriptions that may be associated with a seller account, such as an eBay store subscription. | - **STORE_PLAN**: This value indicates an eBay store subscription.",
-        "enum": [
-          "STORE_PLAN"
-        ]
+        "enum": ["STORE_PLAN"]
       },
       "TimeDuration": {
         "type": "object",
@@ -6563,10 +6302,7 @@
       "ErrorCategoryEnum": {
         "type": "string",
         "description": "Identifies the category of an error or warning. | - **REQUEST**: Indicates the error was caused by a problem with the request itself (e.g. a missing or invalid parameter).\n- **APPLICATION**: Indicates the error was caused by an internal eBay system or process issue.",
-        "enum": [
-          "REQUEST",
-          "APPLICATION"
-        ]
+        "enum": ["REQUEST", "APPLICATION"]
       }
     },
     "securitySchemes": {

@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * The marketplace with which the subscription is associated.
+ * The ID of the eBay marketplace to which this fulfillment policy applies.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum MarketplaceIdEnum implements ValuedEnum {

@@ -23,15 +23,11 @@
       }
     }
   ],
-  "security": [
-    {}
-  ],
+  "security": [{}],
   "paths": {
     "/rate_table/{rate_table_id}": {
       "get": {
-        "tags": [
-          "rate_table"
-        ],
+        "tags": ["rate_table"],
         "description": "This method retrieves an existing rate table identified by the <b>rate_table_id</b> path parameter.<br><br>Shipping rate tables are currently supported by the following marketplaces: United States, Canada, United Kingdom, Germany, Australia, France, Italy, and Spain. A successful call returns detailed information for the specified shipping rate table.",
         "operationId": "getRateTable",
         "parameters": [
@@ -124,9 +120,7 @@
     },
     "/rate_table/{rate_table_id}/update_shipping_cost": {
       "post": {
-        "tags": [
-          "rate_table"
-        ],
+        "tags": ["rate_table"],
         "description": "This method allows sellers to update <b>shippingCost</b> and/or <b>additionalCost</b> information for an existing shipping rate table identified by the <b>rate_table_id</b> path parameter.<br><br>A successful call returns an HTTP status code of <b>204 No Content</b>.",
         "operationId": "updateShippingCost",
         "parameters": [
@@ -287,9 +281,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ],
         "summary": "Updates one or more shipping rates for a specific shipping rate table.",
@@ -304,9 +296,7 @@
     },
     "/payout_settings": {
       "get": {
-        "tags": [
-          "payout_settings"
-        ],
+        "tags": ["payout_settings"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Split-payout functionality is <b>only</b> available to mainland China sellers, who can split payouts between their Payoneer account and bank account. Card payouts are not currently available for sellers in mainland China.</p></div><br/>This method returns details on two payment instruments defined on a seller's account, including the ID, type, status, nickname, last four digits of the account number, and payout percentage for the instruments.<br/><br/>Using the <b>instrumentId</b> returned with this method, sellers can makes changes to the payout split of the instruments with the <b>updatePayoutPercentage</b> method. Note that the <b>instrumentStatus</b> of a payment instrument, also returned using this method, must be <code>ACTIVE</code> in order to do split payouts on that payment instrument.",
         "operationId": "getPayoutSettings",
         "responses": {
@@ -342,9 +332,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"]
           }
         ],
         "summary": "Retrieves payout percentages and unique IDs for accounts configured to receive seller payouts.",
@@ -356,9 +344,7 @@
     },
     "/payout_settings/update_percentage": {
       "post": {
-        "tags": [
-          "payout_settings"
-        ],
+        "tags": ["payout_settings"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span>  Split-payout functionality is <b>only</b> available to mainland China sellers, who can split payouts between their Payoneer account and bank account. Card payouts are not currently available for sellers in mainland China.</p></div><br/>This method allows sellers in mainland China to configure the split-payout percentage for two payout instruments available for seller payouts. For example, a seller can split payouts to have 70% of the payout go to a bank account and 30% go to a Payoneer account.<br><br><span class=\"tablenote\"><b>Note:</b> The split-payout percentage <b>must</b> always add up to 100%. If the values do not equal 100, the call will fail. Instruments cannot be added/removed using Finance and Account APIs. </span><br/>Users can specify the payout instruments being updated by using the <b>instrumentId</b> associated with each payment instrument in the request payload. This value is returned by using the <b>getPayoutSettings</b> method. Users can specify the percentage of the payout allocated to each instrument using the <b>payoutPercentage</b> request field. This value must be a whole number and cannot exceed 100.<br><br> For more details on configuring split-payout percentages, see <a href=\"/api-docs/split-payout/playbook.html\" target=\"_blank\">Mainland China Split Payout Playbook.</a> ",
         "operationId": "updatePayoutPercentage",
         "parameters": [
@@ -468,9 +454,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"]
           }
         ],
         "summary": "Updates the split-payout percentage for two payout instruments for sellers in mainland China.",
@@ -483,9 +467,7 @@
     },
     "/combined_shipping_rules/create_calculated_shipping_rules": {
       "post": {
-        "tags": [
-          "combined_shipping_rules"
-        ],
+        "tags": ["combined_shipping_rules"],
         "description": "This method creates or registers calculated shipping rules that determine combined shipping costs based on weight, item count, or cost parameters for an authenticated seller. <br><br> This shipping rule will apply to eBay listings that use the calculated shipping model.",
         "operationId": "createCalculatedShippingRules",
         "parameters": [
@@ -632,9 +614,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ],
         "summary": "Creates calculated shipping rules that determine combined shipping costs based on item attributes, such as weight and dimensions, for the seller's account.",
@@ -647,9 +627,7 @@
     },
     "/combined_shipping_rules/create_flat_shipping_rules": {
       "post": {
-        "tags": [
-          "combined_shipping_rules"
-        ],
+        "tags": ["combined_shipping_rules"],
         "description": "This method is used to create fixed-rate (flat) shipping rules that apply standard combined shipping costs for a seller’s listings.",
         "operationId": "createFlatShippingRules",
         "parameters": [
@@ -776,9 +754,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ],
         "summary": "Creates flat-rate rules that apply standard combined shipping costs for a seller's listings.",
@@ -791,9 +767,7 @@
     },
     "/combined_shipping_rules/create_promotional_shipping_rule": {
       "post": {
-        "tags": [
-          "combined_shipping_rules"
-        ],
+        "tags": ["combined_shipping_rules"],
         "description": "This method defines promotional shipping rules such as discounts or free-shipping thresholds, configurable by marketplace for the seller.",
         "operationId": "createPromotionalShippingRule",
         "parameters": [
@@ -905,9 +879,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ],
         "summary": "Creates promotional shipping rules, such as discounts or free-shipping thresholds.",
@@ -920,9 +892,7 @@
     },
     "/combined_shipping_rules": {
       "get": {
-        "tags": [
-          "combined_shipping_rules"
-        ],
+        "tags": ["combined_shipping_rules"],
         "description": "This method retrieves all existing combined shipping rule configurations defined by the authenticated seller, including calculated, flat, and promotional types.",
         "operationId": "getCombinedShippingRules",
         "parameters": [
@@ -988,9 +958,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account.readonly"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account.readonly"]
           }
         ],
         "summary": "Retrieves all combined shipping rule configurations defined for the seller.",
@@ -1003,9 +971,7 @@
     },
     "/combined_shipping_rules/update_calculated_shipping_rules": {
       "post": {
-        "tags": [
-          "combined_shipping_rules"
-        ],
+        "tags": ["combined_shipping_rules"],
         "description": "This method updates previously defined calculated shipping rules to modify discount percentages, weight offsets, or amount parameters for the seller.",
         "operationId": "updateCalculatedShippingRules",
         "parameters": [
@@ -1162,9 +1128,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ],
         "summary": "Updates previously defined calculated shipping rules.",
@@ -1177,9 +1141,7 @@
     },
     "/combined_shipping_rules/update_combined_payments": {
       "post": {
-        "tags": [
-          "combined_shipping_rules"
-        ],
+        "tags": ["combined_shipping_rules"],
         "description": "This method configures or modifies combined payment settings that determine how unpaid orders can be merged for a single invoice within a defined duration for the seller.",
         "operationId": "updateCombinedPayments",
         "parameters": [
@@ -1261,9 +1223,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ],
         "summary": "Updates combined payment settings that determine how unpaid orders can be merged.",
@@ -1276,9 +1236,7 @@
     },
     "/combined_shipping_rules/update_flat_shipping_rules": {
       "post": {
-        "tags": [
-          "combined_shipping_rules"
-        ],
+        "tags": ["combined_shipping_rules"],
         "description": "This method updates existing shipping rules.",
         "operationId": "updateFlatShippingRules",
         "parameters": [
@@ -1415,9 +1373,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ],
         "summary": "Updates existing flat-rate shipping rules.",
@@ -1430,9 +1386,7 @@
     },
     "/combined_shipping_rules/update_promotional_shipping_rule": {
       "post": {
-        "tags": [
-          "combined_shipping_rules"
-        ],
+        "tags": ["combined_shipping_rules"],
         "description": "This method updates an existing promotional shipping rule to adjust discount thresholds, eligibility criteria, or duration for the seller.",
         "operationId": "updatePromotionalShippingRule",
         "parameters": [
@@ -1544,9 +1498,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ],
         "summary": "Updates a promotional shipping rule to adjust discount thresholds, eligibility criteria, or duration for the seller.",
@@ -1559,9 +1511,7 @@
     },
     "/user_preferences": {
       "get": {
-        "tags": [
-          "user_preferences"
-        ],
+        "tags": ["user_preferences"],
         "description": "This method retrieves the seller's preferences for a specific eBay marketplace, such as combined payment preferences, same-day shipping cutoff time, excluded shipping locations, and opt-in status for Business Policies and Out-of-Stock control. The <b>fieldgroups</b> query parameter specifies the type of seller preferences to retrieve. If <b>fieldgroups</b> = <code>ALL</code> or the parameter is omitted, all the supported seller preferences are returned. To retrieve only specific preferences, include the <b>fieldgroups</b> parameter with one or more supported values, delimited by commas.",
         "operationId": "getUserPreferences",
         "parameters": [
@@ -1636,9 +1586,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account.readonly"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account.readonly"]
           }
         ],
         "summary": "Retrieves the seller's preferences for a specific eBay marketplace.",
@@ -1649,9 +1597,7 @@
         }
       },
       "patch": {
-        "tags": [
-          "user_preferences"
-        ],
+        "tags": ["user_preferences"],
         "description": "This method is used to modify one or more preferences for a seller on a specific marketplace. The preferences that can be modified include combined payment preferences, same-day shipping cutoff time, and opt-in status for Business Policies and Out-of-stock control. This is a PATCH operation, so you only need to include the fields that correspond to the preferences/settings that you are changing.",
         "operationId": "setUserPreferences",
         "parameters": [
@@ -1830,9 +1776,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.account"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.account"]
           }
         ],
         "summary": "Modifies one or more preferences for a seller on a specific marketplace.",
@@ -1964,9 +1908,7 @@
           }
         },
         "description": "This type defines the structure of a request to create calculated shipping rules, including handling, duration, and rule type details.",
-        "required": [
-          "calculatedShippingRule"
-        ]
+        "required": ["calculatedShippingRule"]
       },
       "CreateFlatShippingRulesRequest": {
         "type": "object",
@@ -1981,10 +1923,7 @@
           }
         },
         "description": "This type represents a request to configure flat-rate combined shipping rules with specified durations and conditions.",
-        "required": [
-          "combinedDuration",
-          "flatShippingRule"
-        ]
+        "required": ["combinedDuration", "flatShippingRule"]
       },
       "CreatePromotionalShippingRuleRequest": {
         "type": "object",
@@ -1999,9 +1938,7 @@
           }
         },
         "description": "This type represents the request schema for creating promotional shipping rules with combined payment durations.",
-        "required": [
-          "promotionalShippingRule"
-        ]
+        "required": ["promotionalShippingRule"]
       },
       "DispatchCutoffTimePreferencesType": {
         "type": "object",
@@ -2124,10 +2061,7 @@
           }
         },
         "description": "This type defines the flat-rate combined-shipping rule, which applies a fixed shipping cost for multiple items shipped together.",
-        "required": [
-          "combinedShippingRules",
-          "combinedShippingRuleType"
-        ]
+        "required": ["combinedShippingRules", "combinedShippingRuleType"]
       },
       "GetCombinedShippingRulesPublicApiResponse": {
         "type": "object",
@@ -2310,9 +2244,7 @@
           }
         },
         "description": "The base response type of the <b>getPayoutSettings</b> method.",
-        "required": [
-          "payoutInstruments"
-        ]
+        "required": ["payoutInstruments"]
       },
       "PromotionalShippingRuleType": {
         "type": "object",
@@ -2369,11 +2301,7 @@
           }
         },
         "description": "This container details shipping rate information identified by a unique rate ID. A successful call returns the requested shipping rate information.",
-        "required": [
-          "rateId",
-          "shippingCategory",
-          "shippingRegionNames"
-        ]
+        "required": ["rateId", "shippingCategory", "shippingRegionNames"]
       },
       "RateTableDetails": {
         "type": "object",
@@ -2407,13 +2335,7 @@
           }
         },
         "description": "This container includes all information pertaining to a shipping rate table. A successful call returns the requested shipping rate information.",
-        "required": [
-          "marketplaceId",
-          "name",
-          "rates",
-          "rateTableId",
-          "shippingOptionType"
-        ]
+        "required": ["marketplaceId", "name", "rates", "rateTableId", "shippingOptionType"]
       },
       "RateTableUpdate": {
         "type": "object",
@@ -2427,9 +2349,7 @@
           }
         },
         "description": "This type is used by the request payload of the <b>updateShippingCost</b> method to pass updated shipping cost information for a rate table identified by <b>rateTableId</b>.",
-        "required": [
-          "rates"
-        ]
+        "required": ["rates"]
       },
       "RateUpdate": {
         "type": "object",
@@ -2448,9 +2368,7 @@
           }
         },
         "description": "This container defines the updated shipping cost information for a rate object identified by <b>rateId</b>.<br/><br/>To view a list of all rate objects and corresponding <b>rateID</b> values, issue <b>getRateTable</b> for the rate table identified by <b>rateTableId</b>.",
-        "required": [
-          "rateId"
-        ]
+        "required": ["rateId"]
       },
       "SellerExcludeShipToLocationPreferencesType": {
         "type": "object",
@@ -2516,9 +2434,7 @@
           }
         },
         "description": "This type is used to update the combined payment duration",
-        "required": [
-          "combinedDuration"
-        ]
+        "required": ["combinedDuration"]
       },
       "UpdateFlatShippingRulesRequest": {
         "type": "object",
@@ -2533,10 +2449,7 @@
           }
         },
         "description": "This type defines a request to update flat shipping rules.",
-        "required": [
-          "combinedDuration",
-          "flatShippingRule"
-        ]
+        "required": ["combinedDuration", "flatShippingRule"]
       },
       "UpdatePayoutPercentage": {
         "type": "object",
@@ -2551,10 +2464,7 @@
           }
         },
         "description": "This type allows the user to change the payout percentages for two active payment instruments.",
-        "required": [
-          "instrumentId",
-          "payoutPercentage"
-        ]
+        "required": ["instrumentId", "payoutPercentage"]
       },
       "UpdatePayoutPercentageRequest": {
         "type": "object",
@@ -2568,9 +2478,7 @@
           }
         },
         "description": "This type is used by the request payload of the <b>updatePayoutPercentage</b> method to allow a seller to configure the split-payout percentages for two payout instruments.",
-        "required": [
-          "payoutInstruments"
-        ]
+        "required": ["payoutInstruments"]
       },
       "UpdatePromotionalShippingRuleRequest": {
         "type": "object",
@@ -2589,23 +2497,12 @@
       "CombinedPaymentOptionEnum": {
         "type": "string",
         "description": "This enum type defines the available options for handling combined payments when a seller allows multiple line items from the same buyer to be paid for with a single payment. See <code>CombinedPaymentOptionEnum</code> for a description of each value. | - **NO_COMBINED_PAYMENT**: Indicates that combined payments are not allowed. - **DISCOUNT_SPECIFIED**: Indicates that a combined-payment discount has been specified. - **SPECIFY_DISCOUNT_LATER**: Indicates that the seller will specify the combined-payment discount later.",
-        "enum": [
-          "NO_COMBINED_PAYMENT",
-          "DISCOUNT_SPECIFIED",
-          "SPECIFY_DISCOUNT_LATER"
-        ]
+        "enum": ["NO_COMBINED_PAYMENT", "DISCOUNT_SPECIFIED", "SPECIFY_DISCOUNT_LATER"]
       },
       "CombinedPaymentPeriodEnum": {
         "type": "string",
         "description": "This enumerated type defines the allowable time durations (e.g., 3, 7, 14 days) within which multiple unpaid items may be merged into a combined invoice. | - **DAYS_14**: Indicates that eligible unpaid line items can be combined into one payment for up to 14 days. - **DAYS_3**: Indicates that eligible unpaid line items can be combined into one payment for up to 3 days. - **DAYS_30**: Indicates that eligible unpaid line items can be combined into one payment for up to 30 days. - **DAYS_5**: Indicates that eligible unpaid line items can be combined into one payment for up to 5 days. - **DAYS_7**: Indicates that eligible unpaid line items can be combined into one payment for up to 7 days. - **INELIGIBLE**: Indicates that the buyer is not eligible to combine unpaid line items into one payment.",
-        "enum": [
-          "DAYS_14",
-          "DAYS_3",
-          "DAYS_30",
-          "DAYS_5",
-          "DAYS_7",
-          "INELIGIBLE"
-        ]
+        "enum": ["DAYS_14", "DAYS_3", "DAYS_30", "DAYS_5", "DAYS_7", "INELIGIBLE"]
       },
       "CombinedShippingRuleTypeEnum": {
         "type": "string",
@@ -2797,30 +2694,17 @@
       "EndOfAuctionLogoTypeEnum": {
         "type": "string",
         "description": "This enum type defines the supported logo types that can be used in end-of-auction emails sent to winning bidders. | - **WINNING_BIDDER_NOTICE**: Indicates that the winning-bidder notice logo is used. - **STORE**: Indicates that the seller's eBay Store logo is used. - **CUSTOMIZED**: Indicates that the seller uses a customized logo. - **NONE**: Indicates that no logo is used.",
-        "enum": [
-          "WINNING_BIDDER_NOTICE",
-          "STORE",
-          "CUSTOMIZED",
-          "NONE"
-        ]
+        "enum": ["WINNING_BIDDER_NOTICE", "STORE", "CUSTOMIZED", "NONE"]
       },
       "FedexRateOptionEnum": {
         "type": "string",
         "description": "This enum type defines the FedEx shipping rate options that are available to the seller. | - **FEDEX_STANDARD_LIST**: Indicates that FedEx standard list rates are used. - **FEDEX_COUNTER**: Indicates that FedEx counter rates are used.",
-        "enum": [
-          "FEDEX_STANDARD_LIST",
-          "FEDEX_COUNTER"
-        ]
+        "enum": ["FEDEX_STANDARD_LIST", "FEDEX_COUNTER"]
       },
       "InstrumentStatusEnum": {
         "type": "string",
         "description": "This enumeration type lists the different possible instrument statuses that can be returned with the <b>getPayoutSettings</b> method.<br><br><span class=\"tablenote\"><b>Note:</b> Payout splits can only be modified for accounts in <code>ACTIVE</code> state.</span> | - **PENDING**: This status indicates that the account must be verified before it can be used. - **ACTIVE**: This status indicates that payouts are enabled on this account. - **VERIFICATION_FAILED**: This status indicates that verification has failed for this account and payouts are disabled. - **INACTIVE**: This status indicates that this account has become inactive and payouts are disabled.",
-        "enum": [
-          "PENDING",
-          "ACTIVE",
-          "VERIFICATION_FAILED",
-          "INACTIVE"
-        ]
+        "enum": ["PENDING", "ACTIVE", "VERIFICATION_FAILED", "INACTIVE"]
       },
       "MarketplaceIdEnum": {
         "type": "string",
@@ -2872,48 +2756,27 @@
       "ShippingCategoryEnum": {
         "type": "string",
         "description": "An enum that defines the available levels of shipping service. | - **ONE_DAY**: Shipping rate applies to One-Day delivery services. Note: This option is not supported when <b>shippingOptionType</b> is <code>INTERNATIONAL</code>. - **EXPEDITED**: Shipping rate applies to Expedited delivery services. This generally indicates that a shipment can arrive at the shipping destination within one or two business days. - **STANDARD**: Shipping rate applies to Standard delivery services. - **ECONOMY**: Shipping rate applies to Economy delivery services. This generally indicates that shipping rates are minimized but it will take longer for the shipment to arrive at the shipping destination. - **EXPRESS**: Shipping rate applies to Express delivery services. Note: This option is supported only when <a href=\"/develop/api/sell/account_api_v2#sell-account_api_v2-rate_table-getratetable.ratetabledetails.marketplaceid\" target=\"_blank\">MarketplaceIdEnum</a> is <code>EBAY_DE</code> (Germany).",
-        "enum": [
-          "ONE_DAY",
-          "EXPEDITED",
-          "STANDARD",
-          "ECONOMY",
-          "EXPRESS"
-        ]
+        "enum": ["ONE_DAY", "EXPEDITED", "STANDARD", "ECONOMY", "EXPRESS"]
       },
       "ShippingOptionTypeEnum": {
         "type": "string",
         "description": "An enum defining a region that is either domestic (within the country from where the item is listed or shipped) or international (a country outside the country from where the item is listed or shipped). | - **DOMESTIC**: <code>DOMESTIC</code> indicates a region that is within the source country. - **INTERNATIONAL**: <code>INTERNATIONAL</code> indicates a region that is external to the source country.",
-        "enum": [
-          "DOMESTIC",
-          "INTERNATIONAL"
-        ]
+        "enum": ["DOMESTIC", "INTERNATIONAL"]
       },
       "ShippingRateCalculationEnum": {
         "type": "string",
         "description": "An enum that specifies the how a shipping rate is calculated. | - **ITEM**: Specifies the flat rate shipping cost that buyers in the specified shipping region will pay. - **WEIGHT**: Specifies that the shipping cost is calculated using the weight of the item or items being shipped. - **SURCHARGE**: Specifies a flat amount that is added to the shipping cost specified within an item's listing.",
-        "enum": [
-          "ITEM",
-          "WEIGHT",
-          "SURCHARGE"
-        ]
+        "enum": ["ITEM", "WEIGHT", "SURCHARGE"]
       },
       "UPSRateOptionEnum": {
         "type": "string",
         "description": "This enum type defines the UPS shipping rate options that are available to the seller. | - **UPS_DAILY_RATES**: Indicates that UPS Daily Rates are used. - **UPS_ON_DEMAND_RATES**: Indicates that UPS On Demand Rates are used.",
-        "enum": [
-          "UPS_DAILY_RATES",
-          "UPS_ON_DEMAND_RATES"
-        ]
+        "enum": ["UPS_DAILY_RATES", "UPS_ON_DEMAND_RATES"]
       },
       "WeightUnitOfMeasureEnum": {
         "type": "string",
         "description": "This enumeration type defines the supported weight measurement units (e.g., kilograms, pounds, ounces) used in shipping calculations and rule configurations. | - **POUND**: Indicates the unit of measure is pounds. - **KILOGRAM**: Indicates the unit of measure is kilograms. - **OUNCE**: Indicates the unit of measure is ounces. - **GRAM**: Indicates the unit of measure is grams.",
-        "enum": [
-          "POUND",
-          "KILOGRAM",
-          "OUNCE",
-          "GRAM"
-        ]
+        "enum": ["POUND", "KILOGRAM", "OUNCE", "GRAM"]
       },
       "SetItemsAwaitingPaymentPreferencesType": {
         "type": "object",
