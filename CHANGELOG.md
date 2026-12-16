@@ -1,5 +1,12 @@
 # ChangeLog
 
+## 0.4.0 (12/16/2026)
+
+**Breaking changes**
+- The following operations were removed from `EBayGraphQLClient`:
+  - `userAsync`
+- GraphQL custom scalars now have concrete types in the generated Apollo models instead of `Any` (`Object` in Java). `Percentage` is `Int`, `Long` is `Long`, and every other custom scalar, including `Decimal` and `DateTime`, is `String`. For example, `BuyerBiddingSummary.bidsWithSellerPercentage` is now `Int` and `Amount.value` is now `String`.
+
 ## 0.3.0 (11/26/2026)
 
 ### Added

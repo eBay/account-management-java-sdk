@@ -137,22 +137,6 @@ class EBayGraphQLClient @JvmOverloads internal constructor(
         }
     }
 
-    suspend fun userAsync(
-        accessToken: String? = null
-    ): UserQuery.User? {
-        val prev = TokenContext.CURRENT.get()
-        TokenContext.CURRENT.set(accessToken ?: prev)
-        try {
-            val response = apolloClient.query(UserQuery()).execute()
-            if (response.hasErrors()) {
-                throw GraphQLException(response.errors!!.map { it.message })
-            }
-            return response.dataAssertNoErrors.user
-        } finally {
-            TokenContext.CURRENT.set(prev)
-        }
-    }
-
     suspend fun userBiddingActivityAsync(
         input: UserBiddingActivityInput,
         accessToken: String? = null
@@ -221,9 +205,6 @@ class EBayGraphQLClient @JvmOverloads internal constructor(
 
     fun removeFromWatchListFuture(input: RemoveFromWatchListInput, accessToken: String?) =
         scope.future { removeFromWatchListAsync(input, accessToken) }
-
-    fun userFuture(accessToken: String?) =
-        scope.future { userAsync(accessToken) }
 
     fun userBiddingActivityFuture(input: UserBiddingActivityInput, accessToken: String?) =
         scope.future { userBiddingActivityAsync(input, accessToken) }

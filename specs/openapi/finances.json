@@ -32,15 +32,11 @@
       }
     }
   ],
-  "security": [
-    {}
-  ],
+  "security": [{}],
   "paths": {
     "/order_earnings": {
       "get": {
-        "tags": [
-          "order_earnings"
-        ],
+        "tags": ["order_earnings"],
         "description": "This method returns detailed order-level financial data for each order associated with a seller account. The returned order-level financial data includes order earnings, gross amount, expenses, and refunds. Order earnings includes earnings after deducting expenses and refunds from the gross amount. <br><br><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>Expenses include fees, shipping labels, and donations. Refunds include gross refunds, gross claims, and gross payment disputes.</span></p><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>Only charges and credits tied to the order are shown, and they appear in near real time for orders created within the selected order creation time window.</span></p>The financial data for orders will be returned as filtered based on the order's creation date. <p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>Only charges and credits tied to the order are shown, and they appear in near real time for orders created within the selected order creation time window.</span></p>Pagination is supported through the <code>limit</code> and <code>offset</code> parameters. These parameters can be used to control the number of records returned in a single response and to retrieve subsequent pages of results when the result set spans multiple pages.<br/><br/>The response can be filtered by using the <code>filter</code> parameter. This parameter allows consumers to restrict the results returned by the method based on supported filtering criteria.<br/><p><span class=\"tablenote\"><b>Note:</b> Access to the <b>order_earnings</b> resource is currently limited to only US, China, or Hong&nbsp;Kong sellers who meet the following criteria and also request access: <br><br>- US sellers with the country of residence set to <code>US</code> and having a payout currency in <code>USD</code>.<br><br>- Hong Kong or China sellers having the country of residence set to <code>HK</code> or <code>CN</code> and the payout currency set to <code>USD</code> have access.<br><br>To request access, submit an <a href=\"/api-docs/static/gs_request-an-application-growth.html\" target=\"_blank\">application growth check</a> to have the required <a href=\"#h3-oauth-scope\">OAuth scope</a> added to your app. After submission, you can use the same <a href=\"/api-docs/static/gs_request-an-application-growth.html\" target=\"_blank\">growth check</a> link to track the status of the request. <br><br>eBay plans on expanding this to other markets in the future.</span></p><br/><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all Finances API methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis\" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong> The Finances API does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span></p>",
         "operationId": "getOrderEarnings",
         "parameters": [
@@ -222,9 +218,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances.earnings.read"
-            ],
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances.earnings.read"],
             "oauth2_api_scope_sell_finances_earnings": [
               "https://api.ebay.com/oauth/api_scope/sell.finances.earnings.read",
               "eBayUser"
@@ -235,9 +229,7 @@
     },
     "/order_earnings/{order_id}": {
       "get": {
-        "tags": [
-          "order_earnings"
-        ],
+        "tags": ["order_earnings"],
         "description": "This method returns detailed order-level financial data including order earnings, gross amount, expenses, and refunds. Order earnings includes earnings after deducting expenses and refunds from the gross amount.<br><br><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>Expenses include fees, shipping labels, and donations. Refunds include gross refunds, gross claims, and gross payment disputes.</span></p><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>Only charges and credits tied to the order are shown, and they appear in near real time for orders created within the selected order creation time window.</span></p>The response returns earnings information only for the order identified by the <code>order_id</code> path parameter.<br/><p><span class=\"tablenote\"><b>Note:</b> Access to the <b>order_earnings</b> resource is currently limited to only US, China, or Hong&nbsp;Kong sellers who meet the following criteria and also request access: <br><br>- US sellers with the country of residence set to <code>US</code> and having a payout currency in <code>USD</code>.<br><br>- Hong Kong or China sellers having the country of residence set to <code>HK</code> or <code>CN</code> and the payout currency set to <code>USD</code> have access.<br><br>To request access, submit an <a href=\"/api-docs/static/gs_request-an-application-growth.html\" target=\"_blank\">application growth check</a> to have the required <a href=\"#h3-oauth-scope\">OAuth scope</a> added to your app. After submission, you can use the same <a href=\"/api-docs/static/gs_request-an-application-growth.html\" target=\"_blank\">growth check</a> link to track the status of the request. <br><br>eBay plans on expanding this to other markets in the future.</span></p><br/><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all Finances API methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis\" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong> The Finances API does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span></p>",
         "operationId": "getOrderEarningsById",
         "parameters": [
@@ -374,9 +366,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances.earnings.read"
-            ],
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances.earnings.read"],
             "oauth2_api_scope_sell_finances_earnings": [
               "https://api.ebay.com/oauth/api_scope/sell.finances.earnings.read",
               "eBayUser"
@@ -387,9 +377,7 @@
     },
     "/order_earnings_summary": {
       "get": {
-        "tags": [
-          "order_earnings"
-        ],
+        "tags": ["order_earnings"],
         "description": "This method returns a summarized view of order earnings information for one or more orders associated with a seller account. The method retrieves aggregated data for order earnings after deducting expenses and refunds from the gross amount. You can use this method for high-level financial reporting workflows.<br><br><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>Expenses include fees, shipping labels, and donations. Refunds include gross refunds, gross claims, and gross payment disputes.</span></p><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>Only charges and credits tied to the order are shown, and they appear in near real time for orders created within the selected order creation time window.</span></p>The response can be filtered by using the <code>filter</code> parameter. This parameter allows consumers to restrict the summary results returned by the method based on supported filtering criteria.<br/><p><span class=\"tablenote\"><b>Note:</b> Access to the <b>order_earnings</b> resource is currently limited to only US, China, or Hong&nbsp;Kong sellers who meet the following criteria and also request access: <br><br>- US sellers with the country of residence set to <code>US</code> and having a payout currency in <code>USD</code>.<br><br>- Hong Kong or China sellers having the country of residence set to <code>HK</code> or <code>CN</code> and the payout currency set to <code>USD</code> have access.<br><br>To request access, submit an <a href=\"/api-docs/static/gs_request-an-application-growth.html\" target=\"_blank\">application growth check</a> to have the required <a href=\"#h3-oauth-scope\">OAuth scope</a> added to your app. After submission, you can use the same <a href=\"/api-docs/static/gs_request-an-application-growth.html\" target=\"_blank\">growth check</a> link to track the status of the request. <br><br>eBay plans on expanding this to other markets in the future.</span></p><br/><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all Finances API methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis\" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong> The Finances API does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span></p>",
         "operationId": "getOrderEarningsSummary",
         "parameters": [
@@ -520,9 +508,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances.earnings.read"
-            ],
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances.earnings.read"],
             "oauth2_api_scope_sell_finances_earnings": [
               "https://api.ebay.com/oauth/api_scope/sell.finances.earnings.read",
               "eBayUser"
@@ -533,9 +519,7 @@
     },
     "/payout/{payout_Id}": {
       "get": {
-        "tags": [
-          "payout"
-        ],
+        "tags": ["payout"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>This method retrieves details on a specific seller payout. The unique identifier of the payout is passed in as a path parameter at the end of the call URI. <br><br>The <b>getPayouts</b> method can be used to retrieve the unique identifier of a payout, or the user can check Seller Hub.<br><br>For split-payout cases, which are <b>only</b> available to sellers in mainland China, this method will return the <b>payoutPercentage</b> for the specified payout. This value indicates the current payout percentage allocated to a payment instrument. This method will also return the <b>convertedToCurrency</b> and <b>convertedToValue</b> response fields in CNY value. <br><br><span class=\"tablenote\"><b>Note:</b> In split-payout cases, this method will only return details on an individual payout, also known as a true(actual) payoutid. If a user inputs a <b>payoutReference</b> id as a path parameter, the call will fail and the <b>404 not found</b> status code will be returned.<br>For more information on split payouts, see <a href=\"/api-docs/split-payout/playbook.html\" target=\"_blank\">Mainland China Split Payout Playbook</a>.</span>",
         "operationId": "getPayout",
         "parameters": [
@@ -599,18 +583,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"]
           }
         ]
       }
     },
     "/payout": {
       "get": {
-        "tags": [
-          "payout"
-        ],
+        "tags": ["payout"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>This method is used to retrieve the details of one or more seller payouts. By using the <b>filter</b> query parameter, users can retrieve payouts processed within a specific date range, and/or they can retrieve payouts in a specific state.<br><br>There are also pagination and sort query parameters that allow users to control the payouts that are returned in the response.<br><br>If no payouts match the input criteria, an empty payload is returned.<br><br>For split-payout cases, which are <b>only</b> available to sellers in mainland China, this method will return the <b>payoutPercentage</b> for the specified payout. This value indicates the current payout percentage allocated to a payout instrument. This method will also return the <b>convertedToCurrency</b> and <b>convertedTo</b> response fields set to CNY value and the <b>payoutReference</b>, the unique identifier reference (not true payout). <br><br>By using the <b>filter</b> query parameter, users can retrieve the two true(actual) payouts associated with a <b>payoutReference</b>.<br><br><span class=\"tablenote\"><b>Note:</b> For more information on split payouts, see <a href=\"/api-docs/split-payout/playbook.html\" target=\"_blank\">Mainland China Split Payout Playbook</a>.</span><br><span class=\"tablenote\"><b>Note:</b> Only payouts less than 5 years in the past can be retrieved.</span>",
         "operationId": "getPayouts",
         "parameters": [
@@ -795,9 +775,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances"
-            ],
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"],
             "oauth2_api_scope_sell_finances": [
               "https://api.ebay.com/oauth/api_scope/sell.finances",
               "eBayUser"
@@ -808,9 +786,7 @@
     },
     "/payout_summary": {
       "get": {
-        "tags": [
-          "payout"
-        ],
+        "tags": ["payout"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>This method is used to retrieve cumulative values for payouts in a particular state, or all states. The metadata in the response includes total payouts, the total number of monetary transactions (sales, refunds, credits) associated with those payouts, and the total dollar value of all payouts.<br><br>If the <b>filter</b> query parameter is used to filter by payout status, only one payout status value may be used. If the <b>filter</b> query parameter is not used to filter by a specific payout status, cumulative values for payouts in all states are returned.<br><br>The user can also use the <b>filter</b> query parameter to specify a date range, and then only payouts that were processed within that date range are considered.<br><br><span class=\"tablenote\"><b>Note:</b> <b>getPayoutSummary</b> will only return data on payouts that occurred less than five years in the past.</span>",
         "operationId": "getPayoutSummary",
         "parameters": [
@@ -946,9 +922,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances"
-            ],
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"],
             "oauth2_api_scope_sell_finances": [
               "https://api.ebay.com/oauth/api_scope/sell.finances",
               "eBayUser"
@@ -959,9 +933,7 @@
     },
     "/seller_funds_summary": {
       "get": {
-        "tags": [
-          "seller_funds_summary"
-        ],
+        "tags": ["seller_funds_summary"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>This method retrieves all pending funds that have not yet been distributed through a seller payout.<br><br>There are no input parameters for this method. The response payload includes available funds, funds being processed, funds on hold, and also an aggregate count of all three of these categories.<br><br>If there are no funds that are pending, on hold, or being processed for the seller's account, no response payload is returned, and an http status code of <code>204 - No Content</code> is returned instead.",
         "operationId": "getSellerFundsSummary",
         "parameters": [
@@ -1052,9 +1024,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances"
-            ],
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"],
             "oauth2_api_scope_sell_finances": [
               "https://api.ebay.com/oauth/api_scope/sell.finances",
               "eBayUser"
@@ -1065,9 +1035,7 @@
     },
     "/transaction": {
       "get": {
-        "tags": [
-          "transaction"
-        ],
+        "tags": ["transaction"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>The <b>getTransactions</b> method allows a seller to retrieve information about one or more of their monetary transactions.<br><br><span class=\"tablenote\"><b>Note:</b> For a complete list of transaction types, refer to <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions.transactiontypeenum \" target=\"_blank \">TransactionTypeEnum</a>.</span><br>Numerous input filters are available which can be used individually or combined to refine the data that are returned. For example:<ul><li><code>SALE</code> transactions for August 15, 2022;</li><li><code>RETURN</code> transactions for the month of January, 2021;</li><li>Transactions currently in a <code>transactionStatus</code> equal to <code>FUNDS_ON_HOLD</code>.</li></ul>Refer to the <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions-param-filter\">filter</a> field for additional information about each filter and its use.<br><br>Pagination and sort query parameters are also provided that allow users to further control how monetary transactions are displayed in the response.<br><br>If no monetary transactions match the input criteria, an http status code of <em>204 No Content</em> is returned with no response payload.<br><br><span class=\"tablenote\"><b>Note:</b>  Only monetary transactions that have occurred within the last five years can be retrieved.</span>",
         "operationId": "getTransactions",
         "parameters": [
@@ -1262,9 +1230,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances"
-            ],
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"],
             "oauth2_api_scope_sell_finances": [
               "https://api.ebay.com/oauth/api_scope/sell.finances",
               "eBayUser"
@@ -1275,9 +1241,7 @@
     },
     "/transaction_summary": {
       "get": {
-        "tags": [
-          "transaction"
-        ],
+        "tags": ["transaction"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>The <b>getTransactionSummary</b> method retrieves cumulative information for monetary transactions. If applicable, the number of payments with a <code>transactionStatus</code> equal to <code>FUNDS_ON_HOLD</code> and the total monetary amount of these on-hold payments are also returned.<br><br><span class=\"tablenote\"><b>Note:</b> For a complete list of transaction types, refer to <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions.transactiontypeenum \" target=\"_blank \">TransactionTypeEnum</a>.</span><br>Refer to the <b>filter</b> field for additional information about each filter and its use.<br><br><span class=\"tablenote\"><b>Note:</b> Unless a <code>transactionType</code> filter is used to retrieve a specific type of transaction (e.g., <code>SALE</code>, <code>REFUND</code>, etc.,) the <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactionsummary.transactionsummaryresponse.creditcount\">creditCount</a> and <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactionsummary.transactionsummaryresponse.creditamount\">creditAmount</a> response fields both include <i>order sales</i> and <i>seller credits</i> information. That is, the <b>count</b> and <b>value</b> fields do not distinguish between these two types monetary transactions.</span><br><span class=\"tablenote\"><b>Note:</b> <b>getTransactionSummary</b> will only return data on transactions that occurred less than five years in the past.</span>",
         "operationId": "getTransactionSummary",
         "parameters": [
@@ -1428,9 +1392,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances"
-            ],
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"],
             "oauth2_api_scope_sell_finances": [
               "https://api.ebay.com/oauth/api_scope/sell.finances",
               "eBayUser"
@@ -1441,9 +1403,7 @@
     },
     "/transfer/{transfer_Id}": {
       "get": {
-        "tags": [
-          "transfer"
-        ],
+        "tags": ["transfer"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>This method retrieves detailed information regarding a <code>TRANSFER</code> transaction type. A <code>TRANSFER</code> is a  monetary transaction type that involves a seller transferring money to eBay for reimbursement of one or more charges. For example, when a seller reimburses eBay for a buyer refund.<br><br>If an ID is passed into the URI that is an identifier for another transaction type, this call will return an http status code of <code>404 Not found</code>.",
         "operationId": "getTransfer",
         "parameters": [
@@ -1507,18 +1467,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"]
           }
         ]
       }
     },
     "/billing_activity": {
       "get": {
-        "tags": [
-          "billing_activity"
-        ],
+        "tags": ["billing_activity"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>This method retrieves filtered billing activities of the seller. Returned results are filtered through query parameters such as date range, activity ID, listing ID, or order ID. Sorting and pagination features help organize and navigate returned activities efficiently.",
         "operationId": "getBillingActivities",
         "parameters": [
@@ -1656,9 +1612,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"]
           }
         ]
       },
@@ -1676,9 +1630,7 @@
     },
     "/payout/{payout_id}": {
       "get": {
-        "tags": [
-          "payout"
-        ],
+        "tags": ["payout"],
         "description": "This method retrieves details on a specific seller payout. The unique identifier of the payout is passed in as a path parameter at the end of the call URI.\n",
         "operationId": "getPayout",
         "parameters": [
@@ -1805,9 +1757,7 @@
     },
     "/transfer/{transfer_id}": {
       "get": {
-        "tags": [
-          "transfer"
-        ],
+        "tags": ["transfer"],
         "description": "This method retrieves detailed information regarding a TRANSFER transaction type. A TRANSFER is a monetary transaction type that involves a seller transferring money to eBay for reimbursement of one or more charges. For example, when a seller reimburses eBay for a buyer refund.\n",
         "operationId": "getTransfer",
         "parameters": [
@@ -1937,10 +1887,7 @@
     "schemas": {
       "Amount": {
         "type": "object",
-        "required": [
-          "currency",
-          "value"
-        ],
+        "required": ["currency", "value"],
         "description": "This type is used to express the dollar value and currency used for any transaction retrieved with the <strong>Finances API</strong>, including an order total, a seller payout, a buyer refund, or a seller credit.",
         "properties": {
           "convertedFromCurrency": {
@@ -2042,13 +1989,7 @@
       },
       "BillingActivityResponse": {
         "description": "This type is the base response type used by the <b>getBillingActivities</b> method. ",
-        "required": [
-          "billingActivities",
-          "count",
-          "limit",
-          "offset",
-          "total"
-        ],
+        "required": ["billingActivities", "count", "limit", "offset", "total"],
         "type": "object",
         "properties": {
           "billingActivities": {
@@ -2091,16 +2032,11 @@
       "BookingEntryEnum": {
         "type": "string",
         "description": "This enumerated type contains the values used to indicate whether the dollar value of a monetary transaction is a positive or negative value. | - **CREDIT**: This enumeration value indicates that the dollar value of the monetary transaction is a credit to the seller's account. Typically, the <code>SALE</code> and <code>CREDIT</code> transaction types are credits to the seller's account. For sales proceeds in the <code>FUNDS_ON_HOLD</code> state, the dollar value shown in the <b>onHoldAmount</b> will also show as seller credit. - **DEBIT**: This enumeration value indicates that the dollar value of the monetary transaction is a debit to the seller's account. Typically, the <code>REFUND</code>, <code>DISPUTE</code>, <code>SHIPPING_LABEL</code>, and <code>TRANSFER</code> transaction types are debits to the seller's account. Note that the shipping label functionality will initially only be available to a select number of sellers.",
-        "enum": [
-          "CREDIT",
-          "DEBIT"
-        ]
+        "enum": ["CREDIT", "DEBIT"]
       },
       "Buyer": {
         "type": "object",
-        "required": [
-          "username"
-        ],
+        "required": ["username"],
         "description": "This type is used to express details about the buyer associated with an order. At this time, the only field in this type is the eBay user ID of the buyer, but more fields may get added at a later date.",
         "properties": {
           "username": {
@@ -2177,10 +2113,7 @@
       },
       "EarningsSummary": {
         "type": "object",
-        "required": [
-          "grossAmount",
-          "orderEarnings"
-        ],
+        "required": ["grossAmount", "orderEarnings"],
         "description": "This type defines a summarized view of earnings information derived from one order. It defines fields that provides a summarized view of earnings information derived from one order including aggregated financial values for gross amount, expenses, earnings, and refunds. ",
         "properties": {
           "expenses": {
@@ -2203,12 +2136,7 @@
       },
       "Error": {
         "type": "object",
-        "required": [
-          "category",
-          "domain",
-          "errorId",
-          "message"
-        ],
+        "required": ["category", "domain", "errorId", "message"],
         "description": "This type defines the fields that can be returned in an error.",
         "properties": {
           "category": {
@@ -2389,10 +2317,7 @@
       },
       "OrderEarning": {
         "type": "object",
-        "required": [
-          "orderCreationDate",
-          "orderEarningsSummary"
-        ],
+        "required": ["orderCreationDate", "orderEarningsSummary"],
         "description": "This type defines the earnings details for a single order. It includes information associated with the order, such as an informatiuon about the buyer, an order summary, and an order earnings summary.",
         "properties": {
           "buyer": {
@@ -2437,10 +2362,7 @@
       },
       "OrderEarnings": {
         "type": "object",
-        "required": [
-          "href",
-          "limit"
-        ],
+        "required": ["href", "limit"],
         "description": "The base response type of the <b>getOrderEarnings</b> method, which includes pagination output fields and a collection of orders that match the request criteria.",
         "properties": {
           "href": {
@@ -2650,11 +2572,7 @@
       },
       "PayoutInstrument": {
         "type": "object",
-        "required": [
-          "accountLastFourDigits",
-          "instrumentType",
-          "nickname"
-        ],
+        "required": ["accountLastFourDigits", "instrumentType", "nickname"],
         "description": "This type is used to provide details about one or two of the seller's accounts that are enabled to receive payouts.",
         "properties": {
           "accountLastFourDigits": {
@@ -2678,20 +2596,11 @@
       "PayoutStatusEnum": {
         "type": "string",
         "description": "This enumeration type lists the different possible states of an eBay payout to a seller's account. | - **INITIATED**: This enumeration value indicates that a payout was initiated. - **SUCCEEDED**: This enumeration value indicates a successful payout. - **REVERSED**: This enumeration value indicates that the payout was reversed. - **RETRYABLE_FAILED**: This enumeration value indicates that a payout failed, but eBay will try to process it again. - **TERMINAL_FAILED**: This enumeration value indicates that a payout failed, and it will not be tried again.",
-        "enum": [
-          "INITIATED",
-          "SUCCEEDED",
-          "REVERSED",
-          "RETRYABLE_FAILED",
-          "TERMINAL_FAILED"
-        ]
+        "enum": ["INITIATED", "SUCCEEDED", "REVERSED", "RETRYABLE_FAILED", "TERMINAL_FAILED"]
       },
       "PayoutSummaryResponse": {
         "type": "object",
-        "required": [
-          "payoutCount",
-          "transactionCount"
-        ],
+        "required": ["payoutCount", "transactionCount"],
         "description": "This type is the base response type of the <strong>getPayoutSummary</strong> method, and contains the total count of seller payouts (that match the input criteria), the total count of monetary transactions (order payment, buyer refunds, or seller credits) associated with those payouts, and the total value of those seller payouts.",
         "properties": {
           "amount": {
@@ -2712,13 +2621,7 @@
       },
       "Payouts": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "payouts",
-          "total"
-        ],
+        "required": ["href", "limit", "offset", "payouts", "total"],
         "description": "This type is the base response type of the <strong>getPayouts</strong> method, and contains an array of one or more payouts (that match the input criteria), the total count of payouts in the response, and various pagination data for the results set.",
         "properties": {
           "href": {
@@ -2796,18 +2699,11 @@
       "RegionTypeEnum": {
         "type": "string",
         "description": "An enumerated value indicating the type of governing jurisdiction requiring the fee to be deducted from a seller's payout. | - **COUNTRY**: Indicates the governing jurisdiction is a country. - **STATE_OR_PROVINCE**: Indicates the governing jurisdiction is a state or province.",
-        "enum": [
-          "STATE_OR_PROVINCE",
-          "COUNTRY"
-        ]
+        "enum": ["STATE_OR_PROVINCE", "COUNTRY"]
       },
       "SellerFundsSummaryResponse": {
         "type": "object",
-        "required": [
-          "availableFunds",
-          "fundsOnHold",
-          "processingFunds"
-        ],
+        "required": ["availableFunds", "fundsOnHold", "processingFunds"],
         "description": "This type is used by the response payload of the <strong>getSellerFundsSummary</strong> method. All of the funds returned in  <strong>getSellerFundsSummary</strong> are funds that have not yet been paid to the seller through a seller payout. If there are no funds that are pending, on hold, or being processed for the seller's account, no response payload is returned, and an http status code of <code>204 - No Content</code> is returned instead.",
         "properties": {
           "availableFunds": {
@@ -2859,9 +2755,7 @@
       "TaxTypeEnum": {
         "type": "string",
         "description": "This enumerated type lists the type of taxes that can be charged against monetary transactions. | - **VAT**: VAT is Value-Added Tax. ",
-        "enum": [
-          "VAT"
-        ]
+        "enum": ["VAT"]
       },
       "TransactionStatusEnum": {
         "type": "string",
@@ -2894,13 +2788,7 @@
       },
       "Transactions": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "total",
-          "transactions"
-        ],
+        "required": ["href", "limit", "offset", "total", "transactions"],
         "description": "This is the base response type of the <b>getTransactions</b> method. The <b>getTransactions</b> response includes details on one or more monetary transactions that match the input criteria, as well as pagination data. ",
         "properties": {
           "href": {
@@ -2941,11 +2829,7 @@
       },
       "Transfer": {
         "type": "object",
-        "required": [
-          "transactionDate",
-          "transferAmount",
-          "transferId"
-        ],
+        "required": ["transactionDate", "transferAmount", "transferId"],
         "description": "This type is the base response type used by <code>TRANSFER</code> transaction type that is returned in the response.",
         "properties": {
           "fundingSource": {
@@ -2993,11 +2877,7 @@
       },
       "ErrorCategoryEnum": {
         "type": "string",
-        "enum": [
-          "APPLICATION",
-          "BUSINESS",
-          "REQUEST"
-        ],
+        "enum": ["APPLICATION", "BUSINESS", "REQUEST"],
         "description": "This enumerated type identifies the category of an error returned in the response.\n| - **APPLICATION**: Indicates a server-side application error.\n- **BUSINESS**: Indicates that the error is due to a business rule violation.\n- **REQUEST**: Indicates that the error is caused by an invalid or missing value in the request."
       },
       "MarketplaceIdEnum": {

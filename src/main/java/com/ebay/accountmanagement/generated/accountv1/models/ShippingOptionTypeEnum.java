@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * This enumeration value returned here indicates whether the shipping rate table is a domestic or international shipping rate table.
+ * This field is used to indicate if the corresponding shipping service options (under &lt;b&gt;shippingServices&lt;/b&gt; array) are domestic or international shipping service options. This field is conditionally required if any shipping service options are specified (domestic and/or international).
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum ShippingOptionTypeEnum implements ValuedEnum {
