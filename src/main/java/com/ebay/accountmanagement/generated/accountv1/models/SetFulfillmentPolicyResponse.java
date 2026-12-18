@@ -47,8 +47,11 @@ public class SetFulfillmentPolicyResponse implements AdditionalDataHolder, Parsa
      */
     private String fulfillmentPolicyId;
     /**
-     * &lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note&lt;/b&gt;: This field is only applicable for the eBay United Kingdom marketplace (&lt;code&gt;EBAY_GB&lt;/code&gt;).&lt;/span&gt;&lt;br&gt;This field is included and set to &lt;code&gt;true&lt;/code&gt; if the seller wants to use the Global Shipping Program for international shipments. See the &lt;a href=&quot;https://pages.ebay.com/help/sell/shipping-globally.html &quot;&gt;Global Shipping Program&lt;/a&gt; help topic for more details and requirements on the Global Shipping Program.&lt;br&gt;&lt;br&gt;A seller can use a combination of the Global Shipping Program and other international shipping services. &lt;br&gt;&lt;br&gt;If set to &lt;code&gt;false&lt;/code&gt; or if the field is omitted, the seller has to manually specifying individual international shipping services (if the seller ships internationally), as described in &lt;a href=&quot;https://developer.ebay.com/api-docs/sell/static/seller-accounts/ht_shipping-worldwide.html &quot;&gt;Setting up worldwide shipping&lt;/a&gt;. &lt;br&gt;&lt;br&gt;Sellers opt in or out of the Global Shipping Program through the Shipping preferences in My eBay.&lt;br&gt;&lt;br&gt;eBay International Shipping is an account level setting; no field needs to be set in a Fulfillment business policy to enable eBay International Shipping. If a US seller&apos;s account is opted in to eBay International Shipping, this shipping option will be enabled automatically for all listings where international shipping is available. A US seller who is opted in to eBay International Shipping can also specify individual international shipping service options for a Fulfillment business policy.&lt;/span&gt;
+     * &lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Important:&lt;/b&gt; The Global Shipping Program (GSP) has been deprecated since November 30, 2026. This field no longer indicates an active shipping program and should be ignored. GSP was only supported for the eBay United Kingdom marketplace (&lt;code&gt;EBAY_GB&lt;/code&gt;). The eBay UK marketplace now uses eBay International Shipping (eIS), which is available for eligible sellers in the US, CA, UK, and DE. eIS does not use or return a boolean field for enablement.&lt;/span&gt;
+     * @deprecated
+     * 
      */
+    @Deprecated
     private Boolean globalShipping;
     /**
      * Specifies the maximum number of business days the seller commits to for preparing and shipping an order after receiving a cleared payment for the order. This time does not include the transit time it takes the shipping carrier to deliver the order. &lt;p&gt;If only local pickup or freight shipping is available for the item, this container may not get returned.&lt;/p&gt;
@@ -161,10 +164,13 @@ public class SetFulfillmentPolicyResponse implements AdditionalDataHolder, Parsa
         return this.fulfillmentPolicyId;
     }
     /**
-     * Gets the globalShipping property value. &lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note&lt;/b&gt;: This field is only applicable for the eBay United Kingdom marketplace (&lt;code&gt;EBAY_GB&lt;/code&gt;).&lt;/span&gt;&lt;br&gt;This field is included and set to &lt;code&gt;true&lt;/code&gt; if the seller wants to use the Global Shipping Program for international shipments. See the &lt;a href=&quot;https://pages.ebay.com/help/sell/shipping-globally.html &quot;&gt;Global Shipping Program&lt;/a&gt; help topic for more details and requirements on the Global Shipping Program.&lt;br&gt;&lt;br&gt;A seller can use a combination of the Global Shipping Program and other international shipping services. &lt;br&gt;&lt;br&gt;If set to &lt;code&gt;false&lt;/code&gt; or if the field is omitted, the seller has to manually specifying individual international shipping services (if the seller ships internationally), as described in &lt;a href=&quot;https://developer.ebay.com/api-docs/sell/static/seller-accounts/ht_shipping-worldwide.html &quot;&gt;Setting up worldwide shipping&lt;/a&gt;. &lt;br&gt;&lt;br&gt;Sellers opt in or out of the Global Shipping Program through the Shipping preferences in My eBay.&lt;br&gt;&lt;br&gt;eBay International Shipping is an account level setting; no field needs to be set in a Fulfillment business policy to enable eBay International Shipping. If a US seller&apos;s account is opted in to eBay International Shipping, this shipping option will be enabled automatically for all listings where international shipping is available. A US seller who is opted in to eBay International Shipping can also specify individual international shipping service options for a Fulfillment business policy.&lt;/span&gt;
+     * Gets the globalShipping property value. &lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Important:&lt;/b&gt; The Global Shipping Program (GSP) has been deprecated since November 30, 2026. This field no longer indicates an active shipping program and should be ignored. GSP was only supported for the eBay United Kingdom marketplace (&lt;code&gt;EBAY_GB&lt;/code&gt;). The eBay UK marketplace now uses eBay International Shipping (eIS), which is available for eligible sellers in the US, CA, UK, and DE. eIS does not use or return a boolean field for enablement.&lt;/span&gt;
      * @return a {@link Boolean}
+     * @deprecated
+     * 
      */
     @jakarta.annotation.Nullable
+    @Deprecated
     public Boolean getGlobalShipping() {
         return this.globalShipping;
     }
@@ -289,9 +295,12 @@ public class SetFulfillmentPolicyResponse implements AdditionalDataHolder, Parsa
         this.fulfillmentPolicyId = value;
     }
     /**
-     * Sets the globalShipping property value. &lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note&lt;/b&gt;: This field is only applicable for the eBay United Kingdom marketplace (&lt;code&gt;EBAY_GB&lt;/code&gt;).&lt;/span&gt;&lt;br&gt;This field is included and set to &lt;code&gt;true&lt;/code&gt; if the seller wants to use the Global Shipping Program for international shipments. See the &lt;a href=&quot;https://pages.ebay.com/help/sell/shipping-globally.html &quot;&gt;Global Shipping Program&lt;/a&gt; help topic for more details and requirements on the Global Shipping Program.&lt;br&gt;&lt;br&gt;A seller can use a combination of the Global Shipping Program and other international shipping services. &lt;br&gt;&lt;br&gt;If set to &lt;code&gt;false&lt;/code&gt; or if the field is omitted, the seller has to manually specifying individual international shipping services (if the seller ships internationally), as described in &lt;a href=&quot;https://developer.ebay.com/api-docs/sell/static/seller-accounts/ht_shipping-worldwide.html &quot;&gt;Setting up worldwide shipping&lt;/a&gt;. &lt;br&gt;&lt;br&gt;Sellers opt in or out of the Global Shipping Program through the Shipping preferences in My eBay.&lt;br&gt;&lt;br&gt;eBay International Shipping is an account level setting; no field needs to be set in a Fulfillment business policy to enable eBay International Shipping. If a US seller&apos;s account is opted in to eBay International Shipping, this shipping option will be enabled automatically for all listings where international shipping is available. A US seller who is opted in to eBay International Shipping can also specify individual international shipping service options for a Fulfillment business policy.&lt;/span&gt;
+     * Sets the globalShipping property value. &lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Important:&lt;/b&gt; The Global Shipping Program (GSP) has been deprecated since November 30, 2026. This field no longer indicates an active shipping program and should be ignored. GSP was only supported for the eBay United Kingdom marketplace (&lt;code&gt;EBAY_GB&lt;/code&gt;). The eBay UK marketplace now uses eBay International Shipping (eIS), which is available for eligible sellers in the US, CA, UK, and DE. eIS does not use or return a boolean field for enablement.&lt;/span&gt;
      * @param value Value to set for the globalShipping property.
+     * @deprecated
+     * 
      */
+    @Deprecated
     public void setGlobalShipping(@jakarta.annotation.Nullable final Boolean value) {
         this.globalShipping = value;
     }

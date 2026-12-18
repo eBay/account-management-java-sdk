@@ -16,7 +16,7 @@ package com.ebay.accountmanagement.generated.finances.payout;
 
 import com.ebay.accountmanagement.generated.finances.models.Error;
 import com.ebay.accountmanagement.generated.finances.models.Payouts;
-import com.ebay.accountmanagement.generated.finances.payout.item.PayoutItemRequestBuilder;
+import com.ebay.accountmanagement.generated.finances.payout.item.WithPayoutItemRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
 import com.microsoft.kiota.HttpMethod;
@@ -37,15 +37,15 @@ import java.util.Objects;
 public class PayoutRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the com.ebay.accountmanagement.generated.finances.payout.item collection
-     * @param payout_Id This path parameter is used to specify the unique identifier of the payout being retrieved. &lt;br&gt;&lt;br&gt;Use the &lt;a href=&quot;/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts&quot;&gt;getPayouts&lt;/a&gt; method to retrieve payout IDs, or check Seller Hub to get the payout ID. 
-     * @return a {@link PayoutItemRequestBuilder}
+     * @param payout_id This path parameter is used to specify the unique identifier of the payout being retrieved.&lt;br&gt;&lt;br&gt;Use the &lt;a href=&quot;/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts&quot;&gt;getPayouts&lt;/a&gt; method to retrieve payout IDs, or check Seller Hub to get the payout ID.
+     * @return a {@link WithPayoutItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull
-    public PayoutItemRequestBuilder byPayout_Id(@jakarta.annotation.Nonnull final String payout_Id) {
-        Objects.requireNonNull(payout_Id);
+    public WithPayoutItemRequestBuilder byPayout_id(@jakarta.annotation.Nonnull final String payout_id) {
+        Objects.requireNonNull(payout_id);
         final HashMap<String, Object> urlTplParams = new HashMap<String, Object>(this.pathParameters);
-        urlTplParams.put("payout_%2Did", payout_Id);
-        return new PayoutItemRequestBuilder(urlTplParams, requestAdapter);
+        urlTplParams.put("payout_id", payout_id);
+        return new WithPayoutItemRequestBuilder(urlTplParams, requestAdapter);
     }
     /**
      * Instantiates a new {@link PayoutRequestBuilder} and sets the default values.
