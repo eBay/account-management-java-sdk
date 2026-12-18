@@ -46,8 +46,7 @@
             "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank \">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
             "required": true,
             "schema": {
-              "type": "string",
-              "$ref": "#/components/schemas/MarketplaceIdEnum"
+              "type": "string"
             },
             "style": "simple",
             "explode": false
@@ -239,8 +238,7 @@
             "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values \" target=\"_blank \">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
             "required": true,
             "schema": {
-              "type": "string",
-              "$ref": "#/components/schemas/MarketplaceIdEnum"
+              "type": "string"
             },
             "style": "simple",
             "explode": false
@@ -387,8 +385,7 @@
             "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values \" target=\"_blank \">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
             "required": true,
             "schema": {
-              "type": "string",
-              "$ref": "#/components/schemas/MarketplaceIdEnum"
+              "type": "string"
             },
             "style": "simple",
             "explode": false
@@ -517,7 +514,7 @@
         ]
       }
     },
-    "/payout/{payout_Id}": {
+    "/payout/{payout_id}": {
       "get": {
         "tags": ["payout"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>This method retrieves details on a specific seller payout. The unique identifier of the payout is passed in as a path parameter at the end of the call URI. <br><br>The <b>getPayouts</b> method can be used to retrieve the unique identifier of a payout, or the user can check Seller Hub.<br><br>For split-payout cases, which are <b>only</b> available to sellers in mainland China, this method will return the <b>payoutPercentage</b> for the specified payout. This value indicates the current payout percentage allocated to a payment instrument. This method will also return the <b>convertedToCurrency</b> and <b>convertedToValue</b> response fields in CNY value. <br><br><span class=\"tablenote\"><b>Note:</b> In split-payout cases, this method will only return details on an individual payout, also known as a true(actual) payoutid. If a user inputs a <b>payoutReference</b> id as a path parameter, the call will fail and the <b>404 not found</b> status code will be returned.<br>For more information on split payouts, see <a href=\"/api-docs/split-payout/playbook.html\" target=\"_blank\">Mainland China Split Payout Playbook</a>.</span>",
@@ -526,25 +523,29 @@
           {
             "name": "X-EBAY-C-MARKETPLACE-ID",
             "in": "header",
-            "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank \">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
+            "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank\">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
             "required": true,
+            "style": "simple",
+            "explode": false,
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "payout_Id",
+            "name": "payout_id",
             "in": "path",
-            "description": "This path parameter is used to specify the unique identifier of the payout being retrieved. <br><br>Use the <a href=\"/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts\">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID. ",
             "required": true,
+            "style": "simple",
+            "explode": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "This path parameter is used to specify the unique identifier of the payout being retrieved.<br><br>Use the <a href=\"/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts\">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID."
           }
         ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -583,7 +584,7 @@
         },
         "security": [
           {
-            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"]
+            "oauth2_api_scope_sell_finances": ["https://api.ebay.com/oauth/api_scope/sell.finances"]
           }
         ]
       }
@@ -600,8 +601,7 @@
             "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank \">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
             "required": true,
             "schema": {
-              "type": "string",
-              "$ref": "#/components/schemas/MarketplaceIdEnum"
+              "type": "string"
             },
             "style": "simple",
             "explode": false
@@ -796,8 +796,7 @@
             "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank \">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
             "required": true,
             "schema": {
-              "type": "string",
-              "$ref": "#/components/schemas/MarketplaceIdEnum"
+              "type": "string"
             },
             "style": "simple",
             "explode": false
@@ -943,8 +942,7 @@
             "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank \">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
             "required": true,
             "schema": {
-              "type": "string",
-              "$ref": "#/components/schemas/MarketplaceIdEnum"
+              "type": "string"
             },
             "style": "simple",
             "explode": false
@@ -1045,8 +1043,7 @@
             "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank \">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
             "required": true,
             "schema": {
-              "type": "string",
-              "$ref": "#/components/schemas/MarketplaceIdEnum"
+              "type": "string"
             },
             "style": "simple",
             "explode": false
@@ -1251,8 +1248,7 @@
             "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank \">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
             "required": true,
             "schema": {
-              "type": "string",
-              "$ref": "#/components/schemas/MarketplaceIdEnum"
+              "type": "string"
             },
             "style": "simple",
             "explode": false
@@ -1401,7 +1397,7 @@
         ]
       }
     },
-    "/transfer/{transfer_Id}": {
+    "/transfer/{transfer_id}": {
       "get": {
         "tags": ["transfer"],
         "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>This method retrieves detailed information regarding a <code>TRANSFER</code> transaction type. A <code>TRANSFER</code> is a  monetary transaction type that involves a seller transferring money to eBay for reimbursement of one or more charges. For example, when a seller reimburses eBay for a buyer refund.<br><br>If an ID is passed into the URI that is an identifier for another transaction type, this call will return an http status code of <code>404 Not found</code>.",
@@ -1410,25 +1406,29 @@
           {
             "name": "X-EBAY-C-MARKETPLACE-ID",
             "in": "header",
-            "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank \">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
+            "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank\">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
             "required": true,
+            "style": "simple",
+            "explode": false,
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "transfer_Id",
+            "name": "transfer_id",
             "in": "path",
-            "description": "This path parameter is used to specify the unique identifier of the <code>TRANSFER</code> transaction type you wish to retrieve.<br><br>Use the <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions\">getTransactions</a> method to retrieve this value by setting the <b>transactionType</b> filter to <code>TRANSFER</code>. The <b>transfer_id</b> value will then be returned in the <b>transaction_id</b> field of the response.",
             "required": true,
+            "style": "simple",
+            "explode": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "This path parameter is used to specify the unique identifier of the <code>TRANSFER</code> transaction type you wish to retrieve.<br><br>Use the <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions\">getTransactions</a> method to retrieve this value by setting the <b>transactionType</b> filter to <code>TRANSFER</code>. The <b>transfer_id</b> value will then be returned in the <b>transaction_id</b> field of the response."
           }
         ],
         "responses": {
           "200": {
-            "description": "Success.",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -1467,7 +1467,7 @@
         },
         "security": [
           {
-            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances"]
+            "oauth2_api_scope_sell_finances": ["https://api.ebay.com/oauth/api_scope/sell.finances"]
           }
         ]
       }
@@ -1627,260 +1627,6 @@
           }
         }
       ]
-    },
-    "/payout/{payout_id}": {
-      "get": {
-        "tags": ["payout"],
-        "description": "This method retrieves details on a specific seller payout. The unique identifier of the payout is passed in as a path parameter at the end of the call URI.\n",
-        "operationId": "getPayout",
-        "parameters": [
-          {
-            "name": "X-EBAY-C-MARKETPLACE-ID",
-            "in": "header",
-            "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank\">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
-            "required": true,
-            "style": "simple",
-            "explode": false,
-            "schema": {
-              "$ref": "#/components/schemas/MarketplaceIdEnum"
-            }
-          },
-          {
-            "name": "payout_id",
-            "in": "path",
-            "required": true,
-            "style": "simple",
-            "explode": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "This path parameter is used to specify the unique identifier of the payout being retrieved.<br><br>Use the <a href=\"/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts\">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Payout"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "x-response-codes": {
-              "errors": {
-                "1001": {
-                  "domain": "API_FINANCES",
-                  "category": "REQUEST",
-                  "description": "Invalid access token. Check the value of the Authorization HTTP request header."
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "x-response-codes": {
-              "errors": {
-                "1100": {
-                  "domain": "API_FINANCES",
-                  "category": "REQUEST",
-                  "description": "Insufficient permissions to fulfill the request."
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "x-response-codes": {
-              "errors": {
-                "135001": {
-                  "domain": "API_FINANCES",
-                  "category": "REQUEST",
-                  "description": "The payout ID was not found."
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "x-response-codes": {
-              "errors": {
-                "135000": {
-                  "domain": "API_FINANCES",
-                  "category": "APPLICATION",
-                  "description": "There was a problem with an eBay internal system or process. Contact eBay developer support for assistance."
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "oauth2_api_scope_sell_finances": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances",
-              "eBayUser"
-            ]
-          }
-        ]
-      }
-    },
-    "/transfer/{transfer_id}": {
-      "get": {
-        "tags": ["transfer"],
-        "description": "This method retrieves detailed information regarding a TRANSFER transaction type. A TRANSFER is a monetary transaction type that involves a seller transferring money to eBay for reimbursement of one or more charges. For example, when a seller reimburses eBay for a buyer refund.\n",
-        "operationId": "getTransfer",
-        "parameters": [
-          {
-            "name": "X-EBAY-C-MARKETPLACE-ID",
-            "in": "header",
-            "description": "This header identifies the seller's eBay marketplace.<br><br>See <a href=\"/develop/api/sell/request_headers#marketplace-id-values\" target=\"_blank\">Request Headers</a> for the marketplace ID values.<br><br><span class=\"tablenote\"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>",
-            "required": true,
-            "style": "simple",
-            "explode": false,
-            "schema": {
-              "$ref": "#/components/schemas/MarketplaceIdEnum"
-            }
-          },
-          {
-            "name": "transfer_id",
-            "in": "path",
-            "required": true,
-            "style": "simple",
-            "explode": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "This path parameter is used to specify the unique identifier of the <code>TRANSFER</code> transaction type you wish to retrieve.<br><br>Use the <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions\">getTransactions</a> method to retrieve this value by setting the <b>transactionType</b> filter to <code>TRANSFER</code>. The <b>transfer_id</b> value will then be returned in the <b>transaction_id</b> field of the response."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Transfer"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "x-response-codes": {
-              "errors": {
-                "1001": {
-                  "domain": "API_FINANCES",
-                  "category": "REQUEST",
-                  "description": "Invalid access token. Check the value of the Authorization HTTP request header."
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "x-response-codes": {
-              "errors": {
-                "1100": {
-                  "domain": "API_FINANCES",
-                  "category": "REQUEST",
-                  "description": "Insufficient permissions to fulfill the request."
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "x-response-codes": {
-              "errors": {
-                "135012": {
-                  "domain": "API_FINANCES",
-                  "category": "REQUEST",
-                  "description": "The transfer ID was not found."
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "x-response-codes": {
-              "errors": {
-                "135000": {
-                  "domain": "API_FINANCES",
-                  "category": "APPLICATION",
-                  "description": "There was a problem with an eBay internal system or process. Contact eBay developer support for assistance."
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "oauth2_api_scope_sell_finances": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances",
-              "eBayUser"
-            ]
-          }
-        ]
-      }
     }
   },
   "components": {
@@ -2879,52 +2625,6 @@
         "type": "string",
         "enum": ["APPLICATION", "BUSINESS", "REQUEST"],
         "description": "This enumerated type identifies the category of an error returned in the response.\n| - **APPLICATION**: Indicates a server-side application error.\n- **BUSINESS**: Indicates that the error is due to a business rule violation.\n- **REQUEST**: Indicates that the error is caused by an invalid or missing value in the request."
-      },
-      "MarketplaceIdEnum": {
-        "type": "string",
-        "description": "Defines the list of valid eBay marketplaces.",
-        "enum": [
-          "EBAY_US",
-          "EBAY_CA",
-          "EBAY_GB",
-          "EBAY_AU",
-          "EBAY_AT",
-          "EBAY_BE",
-          "EBAY_DE",
-          "EBAY_IT",
-          "EBAY_NL",
-          "EBAY_ES",
-          "EBAY_CH",
-          "EBAY_TW",
-          "EBAY_CZ",
-          "EBAY_DK",
-          "EBAY_FI",
-          "EBAY_FR",
-          "EBAY_GR",
-          "EBAY_HK",
-          "EBAY_HU",
-          "EBAY_IN",
-          "EBAY_ID",
-          "EBAY_IE",
-          "EBAY_IL",
-          "EBAY_MY",
-          "EBAY_NZ",
-          "EBAY_NO",
-          "EBAY_PH",
-          "EBAY_PL",
-          "EBAY_PT",
-          "EBAY_PR",
-          "EBAY_RU",
-          "EBAY_SG",
-          "EBAY_ZA",
-          "EBAY_SE",
-          "EBAY_TH",
-          "EBAY_VN",
-          "EBAY_CN",
-          "EBAY_JP",
-          "EBAY_PE",
-          "EBAY_MOTORS_US"
-        ]
       },
       "ReferenceTypeEnum": {
         "type": "string",

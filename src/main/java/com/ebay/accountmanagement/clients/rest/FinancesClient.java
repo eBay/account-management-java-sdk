@@ -84,7 +84,7 @@ public final class FinancesClient {
             String payoutId, String xEBAYCMARKETPLACEID, String accessToken, RequestOptions requestOptions) {
         return CompletableFuture.supplyAsync(() -> TokenContext.runWith(accessToken, () -> {
             Map<String, String> headers = mergedHeaders(requestOptions);
-            return kiota.payout().byPayout_Id(Params.requireValid("payoutId", payoutId)).get(config -> {
+            return kiota.payout().byPayout_id(Params.requireValid("payoutId", payoutId)).get(config -> {
                 headers.forEach((k, v) -> config.headers.add(k, v));
                 if (xEBAYCMARKETPLACEID != null) config.headers.add("X-EBAY-C-MARKETPLACE-ID", xEBAYCMARKETPLACEID);
             });
@@ -160,7 +160,7 @@ public final class FinancesClient {
             String transferId, String xEBAYCMARKETPLACEID, String accessToken, RequestOptions requestOptions) {
         return CompletableFuture.supplyAsync(() -> TokenContext.runWith(accessToken, () -> {
             Map<String, String> headers = mergedHeaders(requestOptions);
-            return kiota.transfer().byTransfer_Id(Params.requireValid("transferId", transferId)).get(config -> {
+            return kiota.transfer().byTransfer_id(Params.requireValid("transferId", transferId)).get(config -> {
                 headers.forEach((k, v) -> config.headers.add(k, v));
                 if (xEBAYCMARKETPLACEID != null) config.headers.add("X-EBAY-C-MARKETPLACE-ID", xEBAYCMARKETPLACEID);
             });
