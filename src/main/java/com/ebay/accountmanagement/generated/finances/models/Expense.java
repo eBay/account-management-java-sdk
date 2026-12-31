@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type defines provides the total expenses associated with an order. Expenses represent cost components that reduce the seller&apos;s gross earnings and may include deductions such as marketplace fees, eBay shipping labels, and donations, applied during order processing.
+ * This type provides the total expenses associated with an order. Expenses represent cost components that reduce the seller&apos;s gross earnings and may include deductions such as marketplace fees, eBay shipping labels, and donations, applied during order processing.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class Expense implements AdditionalDataHolder, Parsable {
@@ -47,7 +47,7 @@ public class Expense implements AdditionalDataHolder, Parsable {
      */
     private Amount shippingLabels;
     /**
-     * This field shows the total expenses including charges and credits associated for one or more orders based on the order creation time period chosen.
+     * This field shows the total expenses including charges and credits associated with one or more orders based on the order creation time period chosen.
      */
     private String value;
     /**
@@ -121,7 +121,7 @@ public class Expense implements AdditionalDataHolder, Parsable {
         return this.shippingLabels;
     }
     /**
-     * Gets the value property value. This field shows the total expenses including charges and credits associated for one or more orders based on the order creation time period chosen.
+     * Gets the value property value. This field shows the total expenses including charges and credits associated with one or more orders based on the order creation time period chosen.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -177,7 +177,7 @@ public class Expense implements AdditionalDataHolder, Parsable {
         this.shippingLabels = value;
     }
     /**
-     * Sets the value property value. This field shows the total expenses including charges and credits associated for one or more orders based on the order creation time period chosen.
+     * Sets the value property value. This field shows the total expenses including charges and credits associated with one or more orders based on the order creation time period chosen.
      * @param value Value to set for the value property.
      */
     public void setValue(@jakarta.annotation.Nullable final String value) {

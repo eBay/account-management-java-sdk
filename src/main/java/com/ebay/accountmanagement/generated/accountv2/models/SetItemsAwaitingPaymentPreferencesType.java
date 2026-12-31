@@ -35,7 +35,7 @@ public class SetItemsAwaitingPaymentPreferencesType implements AdditionalDataHol
      */
     private Boolean autoRelist;
     /**
-     * This integer field is included if the seller wishes to set or change the number of business days without payment that must elapse before the line item is cancelled. This is a required field if the optInStatus field is &lt;code&gt;true&lt;/code&gt;. &lt;/br&gt;&lt;b&gt;Note&lt;/b&gt;: The supported integer values (representing business days) varies by eBay marketplace.
+     * This integer field is included if the seller wishes to set or change the number of business days without payment that must elapse before the line item is cancelled. This is a required field if the optInStatus field is &lt;code&gt;true&lt;/code&gt;. &lt;/br&gt;&lt;b&gt;Note&lt;/b&gt;: The supported integer values (representing business days) vary by eBay marketplace.
      */
     private Integer delayBeforeCancellingCommitment;
     /**
@@ -83,7 +83,7 @@ public class SetItemsAwaitingPaymentPreferencesType implements AdditionalDataHol
         return this.autoRelist;
     }
     /**
-     * Gets the delayBeforeCancellingCommitment property value. This integer field is included if the seller wishes to set or change the number of business days without payment that must elapse before the line item is cancelled. This is a required field if the optInStatus field is &lt;code&gt;true&lt;/code&gt;. &lt;/br&gt;&lt;b&gt;Note&lt;/b&gt;: The supported integer values (representing business days) varies by eBay marketplace.
+     * Gets the delayBeforeCancellingCommitment property value. This integer field is included if the seller wishes to set or change the number of business days without payment that must elapse before the line item is cancelled. This is a required field if the optInStatus field is &lt;code&gt;true&lt;/code&gt;. &lt;/br&gt;&lt;b&gt;Note&lt;/b&gt;: The supported integer values (representing business days) vary by eBay marketplace.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -156,7 +156,7 @@ public class SetItemsAwaitingPaymentPreferencesType implements AdditionalDataHol
         this.autoRelist = value;
     }
     /**
-     * Sets the delayBeforeCancellingCommitment property value. This integer field is included if the seller wishes to set or change the number of business days without payment that must elapse before the line item is cancelled. This is a required field if the optInStatus field is &lt;code&gt;true&lt;/code&gt;. &lt;/br&gt;&lt;b&gt;Note&lt;/b&gt;: The supported integer values (representing business days) varies by eBay marketplace.
+     * Sets the delayBeforeCancellingCommitment property value. This integer field is included if the seller wishes to set or change the number of business days without payment that must elapse before the line item is cancelled. This is a required field if the optInStatus field is &lt;code&gt;true&lt;/code&gt;. &lt;/br&gt;&lt;b&gt;Note&lt;/b&gt;: The supported integer values (representing business days) vary by eBay marketplace.
      * @param value Value to set for the delayBeforeCancellingCommitment property.
      */
     public void setDelayBeforeCancellingCommitment(@jakarta.annotation.Nullable final Integer value) {

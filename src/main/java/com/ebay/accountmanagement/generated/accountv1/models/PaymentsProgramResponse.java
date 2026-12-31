@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * The response object containing the sellers status with regards to the specified payment program.
+ * The response object containing the seller&apos;s status with regards to the specified payment program.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class PaymentsProgramResponse implements AdditionalDataHolder, Parsable {

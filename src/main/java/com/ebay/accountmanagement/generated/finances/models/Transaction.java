@@ -103,7 +103,7 @@ public class Transaction implements AdditionalDataHolder, Parsable {
      */
     private Amount transactionEbayCollectedTaxAmount;
     /**
-     * This field, when combined with the &lt;a href=&quot;#response.transactions.transactionType&quot; &gt;transactionType&lt;/a&gt; field, provide a unique identifier of the monetary transaction.
+     * This field, when combined with the &lt;a href=&quot;#response.transactions.transactionType&quot; &gt;transactionType&lt;/a&gt; field, provides a unique identifier of the monetary transaction.
      */
     private String transactionId;
     /**
@@ -318,7 +318,7 @@ public class Transaction implements AdditionalDataHolder, Parsable {
         return this.transactionEbayCollectedTaxAmount;
     }
     /**
-     * Gets the transactionId property value. This field, when combined with the &lt;a href=&quot;#response.transactions.transactionType&quot; &gt;transactionType&lt;/a&gt; field, provide a unique identifier of the monetary transaction.
+     * Gets the transactionId property value. This field, when combined with the &lt;a href=&quot;#response.transactions.transactionType&quot; &gt;transactionType&lt;/a&gt; field, provides a unique identifier of the monetary transaction.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -513,7 +513,7 @@ public class Transaction implements AdditionalDataHolder, Parsable {
         this.transactionEbayCollectedTaxAmount = value;
     }
     /**
-     * Sets the transactionId property value. This field, when combined with the &lt;a href=&quot;#response.transactions.transactionType&quot; &gt;transactionType&lt;/a&gt; field, provide a unique identifier of the monetary transaction.
+     * Sets the transactionId property value. This field, when combined with the &lt;a href=&quot;#response.transactions.transactionType&quot; &gt;transactionType&lt;/a&gt; field, provides a unique identifier of the monetary transaction.
      * @param value Value to set for the transactionId property.
      */
     public void setTransactionId(@jakarta.annotation.Nullable final String value) {

@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type provide payout details for a split-payout case. This type is only applicable for split payouts.
+ * This type provides payout details for a split-payout case. This type is only applicable for split payouts.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class PayoutDetails implements AdditionalDataHolder, Parsable {

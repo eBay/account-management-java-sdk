@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type defines a request to update promotional shipping rule.
+ * This type defines a request to update a promotional shipping rule.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class UpdatePromotionalShippingRuleRequest implements AdditionalDataHolder, Parsable {

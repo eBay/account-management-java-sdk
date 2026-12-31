@@ -31,7 +31,7 @@ public class GetCombinedShippingRulesPublicApiResponse implements AdditionalData
      */
     private Map<String, Object> additionalData;
     /**
-     * This container will show one or more calculated shipping rules set up for that seller on that ebay marketplace.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace
+     * This container will show one or more calculated shipping rules set up for that seller on that eBay marketplace.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace
      */
     private CalculatedHandlingRuleType calculatedHandlingRule;
     /**
@@ -43,7 +43,7 @@ public class GetCombinedShippingRulesPublicApiResponse implements AdditionalData
      */
     private CombinedPaymentPeriodEnum combinedDuration;
     /**
-     * This container will show one or more flat shipping rules set up for that seller on that ebay marketplace.
+     * This container will show one or more flat shipping rules set up for that seller on that eBay marketplace.
      */
     private FlatShippingRuleType flatShippingRule;
     /**
@@ -75,7 +75,7 @@ public class GetCombinedShippingRulesPublicApiResponse implements AdditionalData
         return this.additionalData;
     }
     /**
-     * Gets the calculatedHandlingRule property value. This container will show one or more calculated shipping rules set up for that seller on that ebay marketplace.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace
+     * Gets the calculatedHandlingRule property value. This container will show one or more calculated shipping rules set up for that seller on that eBay marketplace.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace
      * @return a {@link CalculatedHandlingRuleType}
      */
     @jakarta.annotation.Nullable
@@ -113,7 +113,7 @@ public class GetCombinedShippingRulesPublicApiResponse implements AdditionalData
         return deserializerMap;
     }
     /**
-     * Gets the flatShippingRule property value. This container will show one or more flat shipping rules set up for that seller on that ebay marketplace.
+     * Gets the flatShippingRule property value. This container will show one or more flat shipping rules set up for that seller on that eBay marketplace.
      * @return a {@link FlatShippingRuleType}
      */
     @jakarta.annotation.Nullable
@@ -149,7 +149,7 @@ public class GetCombinedShippingRulesPublicApiResponse implements AdditionalData
         this.additionalData = value;
     }
     /**
-     * Sets the calculatedHandlingRule property value. This container will show one or more calculated shipping rules set up for that seller on that ebay marketplace.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace
+     * Sets the calculatedHandlingRule property value. This container will show one or more calculated shipping rules set up for that seller on that eBay marketplace.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;b&gt;Note:&lt;/b&gt; This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace
      * @param value Value to set for the calculatedHandlingRule property.
      */
     public void setCalculatedHandlingRule(@jakarta.annotation.Nullable final CalculatedHandlingRuleType value) {
@@ -170,7 +170,7 @@ public class GetCombinedShippingRulesPublicApiResponse implements AdditionalData
         this.combinedDuration = value;
     }
     /**
-     * Sets the flatShippingRule property value. This container will show one or more flat shipping rules set up for that seller on that ebay marketplace.
+     * Sets the flatShippingRule property value. This container will show one or more flat shipping rules set up for that seller on that eBay marketplace.
      * @param value Value to set for the flatShippingRule property.
      */
     public void setFlatShippingRule(@jakarta.annotation.Nullable final FlatShippingRuleType value) {

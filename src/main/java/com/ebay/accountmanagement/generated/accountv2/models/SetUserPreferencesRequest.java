@@ -55,7 +55,7 @@ public class SetUserPreferencesRequest implements AdditionalDataHolder, Parsable
      */
     private SetItemsAwaitingPaymentPreferencesType itemsAwaitingPaymentPreferences;
     /**
-     * This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again.
+     * This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again.
      */
     private Boolean outOfStockControlPreference;
     /**
@@ -162,7 +162,7 @@ public class SetUserPreferencesRequest implements AdditionalDataHolder, Parsable
         return this.itemsAwaitingPaymentPreferences;
     }
     /**
-     * Gets the outOfStockControlPreference property value. This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again.
+     * Gets the outOfStockControlPreference property value. This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -261,7 +261,7 @@ public class SetUserPreferencesRequest implements AdditionalDataHolder, Parsable
         this.itemsAwaitingPaymentPreferences = value;
     }
     /**
-     * Sets the outOfStockControlPreference property value. This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again.
+     * Sets the outOfStockControlPreference property value. This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again.
      * @param value Value to set for the outOfStockControlPreference property.
      */
     public void setOutOfStockControlPreference(@jakarta.annotation.Nullable final Boolean value) {

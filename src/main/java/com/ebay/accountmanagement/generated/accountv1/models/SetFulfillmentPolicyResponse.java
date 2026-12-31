@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Complex type that that gets populated with a response containing a fulfillment policy.
+ * Complex type that gets populated with a response containing a fulfillment policy.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class SetFulfillmentPolicyResponse implements AdditionalDataHolder, Parsable {

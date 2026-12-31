@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Complex type that that gets populated with a response containing a payment policy.
+ * Complex type that gets populated with a response containing a payment policy.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class SetPaymentPolicyResponse implements AdditionalDataHolder, Parsable {

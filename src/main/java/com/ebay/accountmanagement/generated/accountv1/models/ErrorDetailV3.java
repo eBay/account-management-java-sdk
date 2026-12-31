@@ -35,7 +35,7 @@ public class ErrorDetailV3 implements AdditionalDataHolder, Parsable {
      */
     private String category;
     /**
-     * Name of the domain ,or primary system, of the service or application where the error occurred.
+     * Name of the domain, or primary system, of the service or application where the error occurred.
      */
     private String domain;
     /**
@@ -99,7 +99,7 @@ public class ErrorDetailV3 implements AdditionalDataHolder, Parsable {
         return this.category;
     }
     /**
-     * Gets the domain property value. Name of the domain ,or primary system, of the service or application where the error occurred.
+     * Gets the domain property value. Name of the domain, or primary system, of the service or application where the error occurred.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -212,7 +212,7 @@ public class ErrorDetailV3 implements AdditionalDataHolder, Parsable {
         this.category = value;
     }
     /**
-     * Sets the domain property value. Name of the domain ,or primary system, of the service or application where the error occurred.
+     * Sets the domain property value. Name of the domain, or primary system, of the service or application where the error occurred.
      * @param value Value to set for the domain property.
      */
     public void setDomain(@jakarta.annotation.Nullable final String value) {

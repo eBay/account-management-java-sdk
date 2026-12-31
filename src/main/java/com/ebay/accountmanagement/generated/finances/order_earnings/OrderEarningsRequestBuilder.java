@@ -145,7 +145,7 @@ public class OrderEarningsRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public Integer offset;
         /**
-         * Sort order for a collection of resources. Available value: orderCreationDate For implementation help, refer to eBay API documentation at https://developer.ebay.com/api-docs/sell/finances/types/sqa:SortField
+         * Sort order for a collection of resources. Available value: orderCreationDate. For implementation help, refer to eBay API documentation at https://developer.ebay.com/api-docs/sell/finances/types/sqa:SortField
          */
         @jakarta.annotation.Nullable
         public String[] sort;

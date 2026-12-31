@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type defines a summarized view of earnings information derived from one order. It defines fields that provides a summarized view of earnings information derived from one order including aggregated financial values for gross amount, expenses, earnings, and refunds. 
+ * This type defines a summarized view of earnings information derived from one order. It defines fields that provide a summarized view of earnings information derived from one order including aggregated financial values for gross amount, expenses, earnings, and refunds. 
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class EarningsSummary implements AdditionalDataHolder, Parsable {
