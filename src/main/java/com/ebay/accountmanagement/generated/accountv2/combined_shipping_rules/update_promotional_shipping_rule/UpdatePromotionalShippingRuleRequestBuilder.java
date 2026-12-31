@@ -51,7 +51,7 @@ public class UpdatePromotionalShippingRuleRequestBuilder extends BaseRequestBuil
     }
     /**
      * This method updates an existing promotional shipping rule to adjust discount thresholds, eligibility criteria, or duration for the seller.
-     * @param body This type is used for updating an existing promotional combined-shipping rules.
+     * @param body This type is used for updating an existing promotional combined-shipping rule.
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 500 status code
      */
@@ -60,7 +60,7 @@ public class UpdatePromotionalShippingRuleRequestBuilder extends BaseRequestBuil
     }
     /**
      * This method updates an existing promotional shipping rule to adjust discount thresholds, eligibility criteria, or duration for the seller.
-     * @param body This type is used for updating an existing promotional combined-shipping rules.
+     * @param body This type is used for updating an existing promotional combined-shipping rule.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws Error When receiving a 400 status code
      * @throws Error When receiving a 500 status code
@@ -75,7 +75,7 @@ public class UpdatePromotionalShippingRuleRequestBuilder extends BaseRequestBuil
     }
     /**
      * This method updates an existing promotional shipping rule to adjust discount thresholds, eligibility criteria, or duration for the seller.
-     * @param body This type is used for updating an existing promotional combined-shipping rules.
+     * @param body This type is used for updating an existing promotional combined-shipping rule.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -84,7 +84,7 @@ public class UpdatePromotionalShippingRuleRequestBuilder extends BaseRequestBuil
     }
     /**
      * This method updates an existing promotional shipping rule to adjust discount thresholds, eligibility criteria, or duration for the seller.
-     * @param body This type is used for updating an existing promotional combined-shipping rules.
+     * @param body This type is used for updating an existing promotional combined-shipping rule.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

@@ -4,7 +4,7 @@
     "title": "Account v2 API",
     "description": "The Account v2 API lets sellers retrieve and manage seller account settings for shipping rate tables, split payouts, combined shipping rules, and seller preferences.",
     "contact": {
-      "name": "eBay Inc,"
+      "name": "eBay Inc."
     },
     "license": {
       "name": "eBay API License Agreement",
@@ -297,7 +297,7 @@
     "/payout_settings": {
       "get": {
         "tags": ["payout_settings"],
-        "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Split-payout functionality is <b>only</b> available to mainland China sellers, who can split payouts between their Payoneer account and bank account. Card payouts are not currently available for sellers in mainland China.</p></div><br/>This method returns details on two payment instruments defined on a seller's account, including the ID, type, status, nickname, last four digits of the account number, and payout percentage for the instruments.<br/><br/>Using the <b>instrumentId</b> returned with this method, sellers can makes changes to the payout split of the instruments with the <b>updatePayoutPercentage</b> method. Note that the <b>instrumentStatus</b> of a payment instrument, also returned using this method, must be <code>ACTIVE</code> in order to do split payouts on that payment instrument.",
+        "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Split-payout functionality is <b>only</b> available to mainland China sellers, who can split payouts between their Payoneer account and bank account. Card payouts are not currently available for sellers in mainland China.</p></div><br/>This method returns details on two payment instruments defined on a seller's account, including the ID, type, status, nickname, last four digits of the account number, and payout percentage for the instruments.<br/><br/>Using the <b>instrumentId</b> returned with this method, sellers can make changes to the payout split of the instruments with the <b>updatePayoutPercentage</b> method. Note that the <b>instrumentStatus</b> of a payment instrument, also returned using this method, must be <code>ACTIVE</code> in order to do split payouts on that payment instrument.",
         "operationId": "getPayoutSettings",
         "responses": {
           "200": {
@@ -412,7 +412,7 @@
                 "394105": {
                   "domain": "API_ACCOUNT",
                   "category": "REQUEST",
-                  "description": "Sum up of 'payoutPercentage' in request must be equal to 100, current value {payoutPercentage}."
+                  "description": "Sum of 'payoutPercentage' in request must be equal to 100, current value {payoutPercentage}."
                 },
                 "394106": {
                   "domain": "API_ACCOUNT",
@@ -446,7 +446,7 @@
                 "395100": {
                   "domain": "API_ACCOUNT",
                   "category": "APPLICATION",
-                  "description": "There was an internal error, please try again after sometime."
+                  "description": "There was an internal error, please try again after some time."
                 }
               }
             }
@@ -1401,11 +1401,11 @@
           }
         ],
         "requestBody": {
-          "description": "This type is used for updating an existing promotional combined-shipping rules.",
+          "description": "This type is used for updating an existing promotional combined-shipping rule.",
           "content": {
             "application/json": {
               "schema": {
-                "description": "This type is used for updating an existing promotional combined-shipping rules.",
+                "description": "This type is used for updating an existing promotional combined-shipping rule.",
                 "$ref": "#/components/schemas/UpdatePromotionalShippingRuleRequest"
               }
             }
@@ -1518,7 +1518,7 @@
           {
             "name": "fieldgroups",
             "in": "query",
-            "description": "The <b>fieldgroups</b> query parameter specifies the type of seller preferences to retrieve. <br><br>If <b>fieldgroups</b>=<code>ALL</code> or is omitted, all the supported seller preferences are returned. <br><br>To retrieve specific seller preferences, include the <b>fieldgroups</b> parameter and specify one or more values, with each value delimited by a comma. <br><br>For example, <code>fieldgroups = SHIPPING_CARRIER_RATE,COMBINED_PAYMENT</code>. <br><br>The value can be <code>ALL</code> or any combination of the following (comma-separated):<br><code>COMBINED_PAYMENT</code>, <code>DISPATCH_CUTOFF_TIME</code>, <code>EMAIL_SHIPMENT_TRACKING_NUMBER</code>, <code>END_OF_AUCTION_EMAIL</code>, <code>GLOBAL_SHIPPING_PROGRAM</code>, <code>GLOBAL_SHIPPING_PROGRAM_LISTING</code>, <code>ITEMS_AWAITING_PAYMENT</code>, <code>OUT_OF_STOCK_CONTROL SELLER_PROFILE</code>, <code>OVERRIDE_GSP_SERVICE_WITH_INTL_SERVICE</code>, <code>PICKUP_DROPOFF_SELLER</code>, <code>PURCHASE_REMINDER_EMAIL</code>, <code>REQUIRED_SHIP_PHONE_NUMBER</code>, <code>SELLER_EXCLUDE_SHIP_TO_LOCATION</code>, <code>SHIPPING_CARRIER_RATE</code>",
+            "description": "The <b>fieldgroups</b> query parameter specifies the type of seller preferences to retrieve. <br><br>If <b>fieldgroups</b>=<code>ALL</code> or is omitted, all the supported seller preferences are returned. <br><br>To retrieve specific seller preferences, include the <b>fieldgroups</b> parameter and specify one or more values, with each value delimited by a comma. <br><br>For example, <code>fieldgroups = SHIPPING_CARRIER_RATE,COMBINED_PAYMENT</code>. <br><br>The value can be <code>ALL</code> or any combination of the following (comma-separated):<br><code>COMBINED_PAYMENT</code>, <code>DISPATCH_CUTOFF_TIME</code>, <code>EMAIL_SHIPMENT_TRACKING_NUMBER</code>, <code>END_OF_AUCTION_EMAIL</code>, <code>GLOBAL_SHIPPING_PROGRAM</code>, <code>GLOBAL_SHIPPING_PROGRAM_LISTING</code>, <code>ITEMS_AWAITING_PAYMENT</code>, <code>OUT_OF_STOCK_CONTROL</code>, <code>SELLER_PROFILE</code>, <code>OVERRIDE_GSP_SERVICE_WITH_INTL_SERVICE</code>, <code>PICKUP_DROPOFF_SELLER</code>, <code>PURCHASE_REMINDER_EMAIL</code>, <code>REQUIRED_SHIP_PHONE_NUMBER</code>, <code>SELLER_EXCLUDE_SHIP_TO_LOCATION</code>, <code>SHIPPING_CARRIER_RATE</code>",
             "required": false,
             "schema": {
               "type": "string"
@@ -1654,12 +1654,12 @@
                 "396511": {
                   "domain": "API_ACCOUNT",
                   "category": "REQUEST",
-                  "description": "The optInStatus field is included and set to 'false', no other itemsAwaitingPaymentPreferences fields can be used."
+                  "description": "If the optInStatus field is included and set to 'false', no other itemsAwaitingPaymentPreferences fields can be used."
                 },
                 "396512": {
                   "domain": "API_ACCOUNT",
                   "category": "REQUEST",
-                  "description": "The removeAllExcludedUsers field is included and set to 'true', the excludedUsers array cannot be used."
+                  "description": "If the removeAllExcludedUsers field is included and set to 'true', the excludedUsers array cannot be used."
                 },
                 "396513": {
                   "domain": "API_ACCOUNT",
@@ -1869,7 +1869,7 @@
             "description": "This field specifies the unique name identifying the combined shipping discount profile within the seller’s account. This name is configured by the seller and can have a maximum of XX characters."
           },
           "eachAdditionalAmount": {
-            "description": "This containter defines the additional monetary charge applied for each extra item when multiple items are shipped together.",
+            "description": "This container defines the additional monetary charge applied for each extra item when multiple items are shipped together.",
             "$ref": "#/components/schemas/Amount"
           },
           "eachAdditionalAmountOffShippingCost": {
@@ -2020,7 +2020,7 @@
           },
           "parameters": {
             "type": "array",
-            "description": "An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.",
+            "description": "An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.",
             "items": {
               "$ref": "#/components/schemas/ErrorParameter"
             }
@@ -2067,7 +2067,7 @@
         "type": "object",
         "properties": {
           "calculatedHandlingRule": {
-            "description": "This container will show one or more calculated shipping rules set up for that seller on that ebay marketplace.<br><br><span class=\"tablenote\"><b>Note:</b> This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace",
+            "description": "This container will show one or more calculated shipping rules set up for that seller on that eBay marketplace.<br><br><span class=\"tablenote\"><b>Note:</b> This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace",
             "$ref": "#/components/schemas/CalculatedHandlingRuleType"
           },
           "calculatedShippingRule": {
@@ -2079,7 +2079,7 @@
             "$ref": "#/components/schemas/CombinedPaymentPeriodEnum"
           },
           "flatShippingRule": {
-            "description": "This container will show one or more flat shipping rules set up for that seller on that ebay marketplace.",
+            "description": "This container will show one or more flat shipping rules set up for that seller on that eBay marketplace.",
             "$ref": "#/components/schemas/FlatShippingRuleType"
           },
           "promotionalShippingRule": {
@@ -2148,7 +2148,7 @@
           },
           "outOfStockControlPreference": {
             "type": "boolean",
-            "description": "This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again."
+            "description": "This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again."
           },
           "overrideGspServiceWithIntlServicePreference": {
             "type": "boolean",
@@ -2322,7 +2322,7 @@
             }
           },
           "rateTableBasis": {
-            "description": "The rate calculation type provides three methods of calculating the shipping cost based on the seller's selection/input:<ul><li><b>ITEM</b>: Specifies the flat rate shipping cost that buyers in the specified shipping region will pay. When this option is selected, information specified in the rate table overrides all shipping options/costs that are specified at the listing level. Buyers in the specified regions will only see the services provided in the rate table. Buyers in other regions that are not specified in the rate table will see the shipping services associated with the listing.</li><li><b>WEIGHT</b>: Seller can provide minimum shipping cost and an additional shipping cost per pound. The additional cost will be calculated based on the weight the seller provide at the time of listing. Buyers will see the total shipping cost and won’t see these calculations.  Buyers in the specified regions will only see the services provided in the rate table. Buyers in other regions that were not specified in the rate table, will see the shipping services associated with the listing.</li><li><b>SURCHARGE</b>: Lists surcharges for buyers within specified regions, or indicates a flat amount added to the shipping cost specified within an item's listing. Buyers will see only the total shipping cost as well as shipping services associated with the item's listing. If a SURCHARGE is specified in the rate table for certain regions, buyers in those regions will see the (shipping cost + SURCHARGE) total.</li></ul>",
+            "description": "The rate calculation type provides three methods of calculating the shipping cost based on the seller's selection/input:<ul><li><b>ITEM</b>: Specifies the flat rate shipping cost that buyers in the specified shipping region will pay. When this option is selected, information specified in the rate table overrides all shipping options/costs that are specified at the listing level. Buyers in the specified regions will only see the services provided in the rate table. Buyers in other regions that are not specified in the rate table will see the shipping services associated with the listing.</li><li><b>WEIGHT</b>: Seller can provide minimum shipping cost and an additional shipping cost per pound. The additional cost will be calculated based on the weight the seller provides at the time of listing. Buyers will see the total shipping cost and won’t see these calculations.  Buyers in the specified regions will only see the services provided in the rate table. Buyers in other regions that were not specified in the rate table will see the shipping services associated with the listing.</li><li><b>SURCHARGE</b>: Lists surcharges for buyers within specified regions, or indicates a flat amount added to the shipping cost specified within an item's listing. Buyers will see only the total shipping cost as well as shipping services associated with the item's listing. If a SURCHARGE is specified in the rate table for certain regions, buyers in those regions will see the (shipping cost + SURCHARGE) total.</li></ul>",
             "$ref": "#/components/schemas/ShippingRateCalculationEnum"
           },
           "rateTableId": {
@@ -2391,7 +2391,7 @@
             "description": "This boolean indicates whether the seller has opted in to seller profiles."
           }
         },
-        "description": "This container indicates whether or not the seller is opted into Business Policies. If a seller is opted into Business Policies, they must use Payment,Return, and Shipping business policies instead of individual payment, return, and shipping fields."
+        "description": "This container indicates whether or not the seller is opted into Business Policies. If a seller is opted into Business Policies, they must use Payment, Return, and Shipping business policies instead of individual payment, return, and shipping fields."
       },
       "ShippingCarrierRatePreferencesType": {
         "type": "object",
@@ -2492,7 +2492,7 @@
             "$ref": "#/components/schemas/PromotionalShippingRuleType"
           }
         },
-        "description": "This type defines a request to update promotional shipping rule."
+        "description": "This type defines a request to update a promotional shipping rule."
       },
       "CombinedPaymentOptionEnum": {
         "type": "string",
@@ -2765,7 +2765,7 @@
       },
       "ShippingRateCalculationEnum": {
         "type": "string",
-        "description": "An enum that specifies the how a shipping rate is calculated. | - **ITEM**: Specifies the flat rate shipping cost that buyers in the specified shipping region will pay. - **WEIGHT**: Specifies that the shipping cost is calculated using the weight of the item or items being shipped. - **SURCHARGE**: Specifies a flat amount that is added to the shipping cost specified within an item's listing.",
+        "description": "An enum that specifies how a shipping rate is calculated. | - **ITEM**: Specifies the flat rate shipping cost that buyers in the specified shipping region will pay. - **WEIGHT**: Specifies that the shipping cost is calculated using the weight of the item or items being shipped. - **SURCHARGE**: Specifies a flat amount that is added to the shipping cost specified within an item's listing.",
         "enum": ["ITEM", "WEIGHT", "SURCHARGE"]
       },
       "UPSRateOptionEnum": {
@@ -2787,7 +2787,7 @@
           },
           "delayBeforeCancellingCommitment": {
             "type": "integer",
-            "description": "This integer field is included if the seller wishes to set or change the number of business days without payment that must elapse before the line item is cancelled. This is a required field if the optInStatus field is <code>true</code>. </br><b>Note</b>: The supported integer values (representing business days) varies by eBay marketplace.",
+            "description": "This integer field is included if the seller wishes to set or change the number of business days without payment that must elapse before the line item is cancelled. This is a required field if the optInStatus field is <code>true</code>. </br><b>Note</b>: The supported integer values (representing business days) vary by eBay marketplace.",
             "format": "int32"
           },
           "excludedUsers": {
@@ -2837,7 +2837,7 @@
           },
           "outOfStockControlPreference": {
             "type": "boolean",
-            "description": "This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again."
+            "description": "This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again."
           },
           "purchaseReminderEmailPreferences": {
             "type": "boolean",

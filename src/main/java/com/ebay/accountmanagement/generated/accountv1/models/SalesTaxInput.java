@@ -36,7 +36,7 @@ public class SalesTaxInput implements AdditionalDataHolder, Parsable {
      */
     private String salesTaxJurisdictionId;
     /**
-     * This parameter specifies the sales tax rate for the specified &lt;b&gt;salesTaxJurisdictionId&lt;/b&gt;. When applicable to an order, this sales tax rate will be applied to the sales price. The &lt;b&gt;shippingAndHandlingTaxed&lt;/b&gt; value indicates whether or not sales tax is also applied to shipping and handling charges&lt;br&gt;&lt;br&gt;Although it is a string, a percentage value is set here, such as &lt;code&gt;7.75&lt;/code&gt;.
+     * This parameter specifies the sales tax rate for the specified &lt;b&gt;salesTaxJurisdictionId&lt;/b&gt;. When applicable to an order, this sales tax rate will be applied to the sales price. The &lt;b&gt;shippingAndHandlingTaxed&lt;/b&gt; value indicates whether or not sales tax is also applied to shipping and handling charges.&lt;br&gt;&lt;br&gt;Although it is a string, a percentage value is set here, such as &lt;code&gt;7.75&lt;/code&gt;.
      */
     private String salesTaxPercentage;
     /**
@@ -97,7 +97,7 @@ public class SalesTaxInput implements AdditionalDataHolder, Parsable {
         return this.salesTaxJurisdictionId;
     }
     /**
-     * Gets the salesTaxPercentage property value. This parameter specifies the sales tax rate for the specified &lt;b&gt;salesTaxJurisdictionId&lt;/b&gt;. When applicable to an order, this sales tax rate will be applied to the sales price. The &lt;b&gt;shippingAndHandlingTaxed&lt;/b&gt; value indicates whether or not sales tax is also applied to shipping and handling charges&lt;br&gt;&lt;br&gt;Although it is a string, a percentage value is set here, such as &lt;code&gt;7.75&lt;/code&gt;.
+     * Gets the salesTaxPercentage property value. This parameter specifies the sales tax rate for the specified &lt;b&gt;salesTaxJurisdictionId&lt;/b&gt;. When applicable to an order, this sales tax rate will be applied to the sales price. The &lt;b&gt;shippingAndHandlingTaxed&lt;/b&gt; value indicates whether or not sales tax is also applied to shipping and handling charges.&lt;br&gt;&lt;br&gt;Although it is a string, a percentage value is set here, such as &lt;code&gt;7.75&lt;/code&gt;.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -146,7 +146,7 @@ public class SalesTaxInput implements AdditionalDataHolder, Parsable {
         this.salesTaxJurisdictionId = value;
     }
     /**
-     * Sets the salesTaxPercentage property value. This parameter specifies the sales tax rate for the specified &lt;b&gt;salesTaxJurisdictionId&lt;/b&gt;. When applicable to an order, this sales tax rate will be applied to the sales price. The &lt;b&gt;shippingAndHandlingTaxed&lt;/b&gt; value indicates whether or not sales tax is also applied to shipping and handling charges&lt;br&gt;&lt;br&gt;Although it is a string, a percentage value is set here, such as &lt;code&gt;7.75&lt;/code&gt;.
+     * Sets the salesTaxPercentage property value. This parameter specifies the sales tax rate for the specified &lt;b&gt;salesTaxJurisdictionId&lt;/b&gt;. When applicable to an order, this sales tax rate will be applied to the sales price. The &lt;b&gt;shippingAndHandlingTaxed&lt;/b&gt; value indicates whether or not sales tax is also applied to shipping and handling charges.&lt;br&gt;&lt;br&gt;Although it is a string, a percentage value is set here, such as &lt;code&gt;7.75&lt;/code&gt;.
      * @param value Value to set for the salesTaxPercentage property.
      */
     public void setSalesTaxPercentage(@jakarta.annotation.Nullable final String value) {

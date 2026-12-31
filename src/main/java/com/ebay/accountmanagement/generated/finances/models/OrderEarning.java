@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type defines the earnings details for a single order. It includes information associated with the order, such as an informatiuon about the buyer, an order summary, and an order earnings summary.
+ * This type defines the earnings details for a single order. It includes information associated with the order, such as information about the buyer, an order summary, and an order earnings summary.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class OrderEarning implements AdditionalDataHolder, Parsable {

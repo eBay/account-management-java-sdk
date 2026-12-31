@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type is used for provide information about a fee that is charged against an order.
+ * This type is used to provide information about a fee that is charged against an order.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class Fee implements AdditionalDataHolder, Parsable {

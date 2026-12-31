@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * The enumeration value returned in this field indicates if the monetary transaction amount is a (&lt;code&gt;CREDIT&lt;/code&gt;) or a (&lt;code&gt;DEBIT&lt;/code&gt;) to the seller&apos;s account.
+ * The credit debit sign indicator for adjustment.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum BookingEntryEnum implements ValuedEnum {

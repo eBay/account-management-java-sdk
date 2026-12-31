@@ -4,7 +4,7 @@
     "title": "Finances API",
     "description": "This API is used to retrieve seller payouts and monetary transaction details related to those payouts.",
     "contact": {
-      "name": "eBay Inc,"
+      "name": "eBay Inc."
     },
     "license": {
       "name": "eBay API License Agreement",
@@ -90,7 +90,7 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Sort order for a collection of resources. Available value: orderCreationDate For implementation help, refer to eBay API documentation at https://developer.ebay.com/api-docs/sell/finances/types/sqa:SortField",
+            "description": "Sort order for a collection of resources. Available value: orderCreationDate. For implementation help, refer to eBay API documentation at https://developer.ebay.com/api-docs/sell/finances/types/sqa:SortField",
             "required": false,
             "schema": {
               "type": "array",
@@ -135,7 +135,7 @@
                 "135019": {
                   "domain": "API_FINANCES",
                   "category": "REQUEST",
-                  "description": "The orderCreationDate filter is invalid due to syntax issue, or the start and end dates are not compatible with one another. Please see documentation."
+                  "description": "The orderCreationDate filter is invalid due to a syntax issue, or the start and end dates are not compatible with one another. Please see documentation."
                 },
                 "135020": {
                   "domain": "API_FINANCES",
@@ -423,7 +423,7 @@
                 "135019": {
                   "domain": "API_FINANCES",
                   "category": "REQUEST",
-                  "description": "The orderCreationDate filter is invalid due to syntax issue, or the start and end dates are not compatible with one another. Please see documentation."
+                  "description": "The orderCreationDate filter is invalid due to a syntax issue, or the start and end dates are not compatible with one another. Please see documentation."
                 },
                 "135020": {
                   "domain": "API_FINANCES",
@@ -1087,7 +1087,7 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "By default, monetary transactions that match the input criteria are sorted in descending order according to the transaction date (i.e, most recent transactions returned first).<br><br>To view transactions in ascending order instead (i.e., oldest transactions first), you would include the <b>sort</b> query parameter and set its value to <code>transactionDate</code>. Below is the proper syntax to use if filtering by a transaction date range in ascending order:<br><br><code>https://apiz.ebay.com/sell/finances/v1/transaction?filter=transactionDate:[2023-10-01T00:00:01.000Z..2023-10-12T00:00:01.000Z]&sort=transactionDate</code><br><br>Transactions can only be sorted according to transaction date.",
+            "description": "By default, monetary transactions that match the input criteria are sorted in descending order according to the transaction date (i.e., most recent transactions returned first).<br><br>To view transactions in ascending order instead (i.e., oldest transactions first), you would include the <b>sort</b> query parameter and set its value to <code>transactionDate</code>. Below is the proper syntax to use if filtering by a transaction date range in ascending order:<br><br><code>https://apiz.ebay.com/sell/finances/v1/transaction?filter=transactionDate:[2023-10-01T00:00:01.000Z..2023-10-12T00:00:01.000Z]&sort=transactionDate</code><br><br>Transactions can only be sorted according to transaction date.",
             "required": false,
             "schema": {
               "type": "array",
@@ -1239,7 +1239,7 @@
     "/transaction_summary": {
       "get": {
         "tags": ["transaction"],
-        "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>The <b>getTransactionSummary</b> method retrieves cumulative information for monetary transactions. If applicable, the number of payments with a <code>transactionStatus</code> equal to <code>FUNDS_ON_HOLD</code> and the total monetary amount of these on-hold payments are also returned.<br><br><span class=\"tablenote\"><b>Note:</b> For a complete list of transaction types, refer to <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions.transactiontypeenum \" target=\"_blank \">TransactionTypeEnum</a>.</span><br>Refer to the <b>filter</b> field for additional information about each filter and its use.<br><br><span class=\"tablenote\"><b>Note:</b> Unless a <code>transactionType</code> filter is used to retrieve a specific type of transaction (e.g., <code>SALE</code>, <code>REFUND</code>, etc.,) the <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactionsummary.transactionsummaryresponse.creditcount\">creditCount</a> and <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactionsummary.transactionsummaryresponse.creditamount\">creditAmount</a> response fields both include <i>order sales</i> and <i>seller credits</i> information. That is, the <b>count</b> and <b>value</b> fields do not distinguish between these two types monetary transactions.</span><br><span class=\"tablenote\"><b>Note:</b> <b>getTransactionSummary</b> will only return data on transactions that occurred less than five years in the past.</span>",
+        "description": "<div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><b><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href=\"/develop/guides/digital-signatures-for-apis \" target=\"_blank\">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class=\"tablenote\"><b>Note:</b>  The <b>Finances API</b> does not support <a href=\"https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access\" target=\"_blank\">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>The <b>getTransactionSummary</b> method retrieves cumulative information for monetary transactions. If applicable, the number of payments with a <code>transactionStatus</code> equal to <code>FUNDS_ON_HOLD</code> and the total monetary amount of these on-hold payments are also returned.<br><br><span class=\"tablenote\"><b>Note:</b> For a complete list of transaction types, refer to <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions.transactiontypeenum \" target=\"_blank \">TransactionTypeEnum</a>.</span><br>Refer to the <b>filter</b> field for additional information about each filter and its use.<br><br><span class=\"tablenote\"><b>Note:</b> Unless a <code>transactionType</code> filter is used to retrieve a specific type of transaction (e.g., <code>SALE</code>, <code>REFUND</code>, etc.,) the <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactionsummary.transactionsummaryresponse.creditcount\">creditCount</a> and <a href=\"/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactionsummary.transactionsummaryresponse.creditamount\">creditAmount</a> response fields both include <i>order sales</i> and <i>seller credits</i> information. That is, the <b>count</b> and <b>value</b> fields do not distinguish between these two types of monetary transactions.</span><br><span class=\"tablenote\"><b>Note:</b> <b>getTransactionSummary</b> will only return data on transactions that occurred less than five years in the past.</span>",
         "operationId": "getTransactionSummary",
         "parameters": [
           {
@@ -1658,7 +1658,7 @@
           },
           "exchangeRate": {
             "type": "string",
-            "description": "The exchange rate used for the monetary conversion. This field shows the exchange rate used to convert the dollar value in the <b>value</b> field from the dollar value in the <b>convertedFromValue</b> field.<br><br> For sellers in mainland China, this field shows the exchange rate to convert the dollar value in the <b>value</b> field to the CNY value in the <b>convertedToValue</b> field.<br><br>This field is only returned when eBay does a currency version, and a currency conversion is generally needed if the buyer is viewing, or has purchased an item on an international site. <br><br>This field is only returned if/when currency conversion was applied by eBay."
+            "description": "The exchange rate used for the monetary conversion. This field shows the exchange rate used to convert the dollar value in the <b>value</b> field from the dollar value in the <b>convertedFromValue</b> field.<br><br> For sellers in mainland China, this field shows the exchange rate to convert the dollar value in the <b>value</b> field to the CNY value in the <b>convertedToValue</b> field.<br><br>This field is only returned when eBay does a currency conversion, and a currency conversion is generally needed if the buyer is viewing, or has purchased an item on an international site. <br><br>This field is only returned if/when currency conversion was applied by eBay."
           },
           "value": {
             "type": "string",
@@ -1823,7 +1823,7 @@
           },
           "inquiryId": {
             "type": "string",
-            "description": "The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to has an INR inquiry filed against the order."
+            "description": "The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to an INR inquiry filed against the order."
           },
           "orderId": {
             "type": "string",
@@ -1860,7 +1860,7 @@
       "EarningsSummary": {
         "type": "object",
         "required": ["grossAmount", "orderEarnings"],
-        "description": "This type defines a summarized view of earnings information derived from one order. It defines fields that provides a summarized view of earnings information derived from one order including aggregated financial values for gross amount, expenses, earnings, and refunds. ",
+        "description": "This type defines a summarized view of earnings information derived from one order. It defines fields that provide a summarized view of earnings information derived from one order including aggregated financial values for gross amount, expenses, earnings, and refunds. ",
         "properties": {
           "expenses": {
             "description": "This container provides the total expenses associated with an order, including:<br><ul><li>Fees and fee credits (transaction fees, other fees, and ad fees)</li><li>Shipping labels</li><li>Donations</li></ul>It is used by both the <b>getOrderEarnings</b> and <b>getOrderEarningsById</b> methods. <p><span class=\"tablenote\"><span style=\"color:#004680\"><strong>Note: </strong>Expenses are always in the seller's payout currency. Conversion-related fields (such as <b>exchangeRate</b> or converted from/to fields) in this container do not apply to the <b>order_earnings</b> resource.</span></p>",
@@ -1923,7 +1923,7 @@
           },
           "parameters": {
             "type": "array",
-            "description": "An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.",
+            "description": "An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.",
             "items": {
               "$ref": "#/components/schemas/ErrorParameter"
             }
@@ -1949,7 +1949,7 @@
       },
       "Expense": {
         "type": "object",
-        "description": "This type defines provides the total expenses associated with an order. Expenses represent cost components that reduce the seller's gross earnings and may include deductions such as marketplace fees, eBay shipping labels, and donations, applied during order processing.",
+        "description": "This type provides the total expenses associated with an order. Expenses represent cost components that reduce the seller's gross earnings and may include deductions such as marketplace fees, eBay shipping labels, and donations, applied during order processing.",
         "properties": {
           "currency": {
             "description": "This field shows the three-letter currency code that represents the currency used for all of the order expenses.",
@@ -1975,13 +1975,13 @@
           },
           "value": {
             "type": "string",
-            "description": "This field shows the total expenses including charges and credits associated for one or more orders based on the order creation time period chosen."
+            "description": "This field shows the total expenses including charges and credits associated with one or more orders based on the order creation time period chosen."
           }
         }
       },
       "Fee": {
         "type": "object",
-        "description": "This type is used for provide information about a fee that is charged against an order.",
+        "description": "This type is used to provide information about a fee that is charged against an order.",
         "properties": {
           "amount": {
             "description": "The monetary amount charged for the fee.",
@@ -2064,7 +2064,7 @@
       "OrderEarning": {
         "type": "object",
         "required": ["orderCreationDate", "orderEarningsSummary"],
-        "description": "This type defines the earnings details for a single order. It includes information associated with the order, such as an informatiuon about the buyer, an order summary, and an order earnings summary.",
+        "description": "This type defines the earnings details for a single order. It includes information associated with the order, such as information about the buyer, an order summary, and an order earnings summary.",
         "properties": {
           "buyer": {
             "description": "Information about the buyer associated with the order. Includes buyer name and public user id.",
@@ -2301,7 +2301,7 @@
       },
       "PayoutDetails": {
         "type": "object",
-        "description": "This type provide payout details for a split-payout case. This type is only applicable for split payouts.",
+        "description": "This type provides payout details for a split-payout case. This type is only applicable for split payouts.",
         "properties": {
           "payoutIds": {
             "type": "array",
@@ -2500,7 +2500,7 @@
       },
       "TaxTypeEnum": {
         "type": "string",
-        "description": "This enumerated type lists the type of taxes that can be charged against monetary transactions. | - **VAT**: VAT is Value-Added Tax. ",
+        "description": "This enumerated type lists the types of taxes that can be charged against monetary transactions. | - **VAT**: VAT is Value-Added Tax. ",
         "enum": ["VAT"]
       },
       "TransactionStatusEnum": {
@@ -2561,7 +2561,7 @@
           },
           "total": {
             "type": "integer",
-            "description": "This integer value is the total amount of monetary transactions in the result set based on the current input criteria. Based on the total number of monetary transactions that match the criteria, and on the <strong>limit</strong> and <strong>offset</strong> values, there may be additional pages in the results set.",
+            "description": "This integer value is the total number of monetary transactions in the result set based on the current input criteria. Based on the total number of monetary transactions that match the criteria, and on the <strong>limit</strong> and <strong>offset</strong> values, there may be additional pages in the results set.",
             "format": "int64"
           },
           "transactions": {
@@ -2806,7 +2806,7 @@
       },
       "FeeTypeEnum": {
         "type": "string",
-        "description": "This enumerated type shows the fees that are automatically deducted from seller payouts. | - **BELOW_STANDARD_FEE**: This fee is charged to Below Standard sellers in addition to the <code>FINAL_VALUE_FEE</code>, and is based on a percentage of the order line item cost. - **BELOW_STANDARD_SHIPPING_FEE**: This fee is charged to Below Standard sellers in addition to the <code>FINAL_VALUE_FEE</code>, and is based on a percentage of the shipping cost for an order line item.<br><br><b>Note</b>: This fee is bundled with the <code>BELOW_STANDARD_FEE</code> and not returned separately. - **FINAL_VALUE_FEE_FIXED_PER_ORDER**: This fee is a fixed-cost fee charged by eBay for every order (regardless of how many line items are in the order). This fee can vary by country. - **FINAL_VALUE_FEE**: This final value fee is charged to Above Standard and Top-rated sellers, and is based on a percentage of the order line item cost. The percentage varies by eBay category. - **INTERNATIONAL_FEE**: This fee is an international fee associated with an order line item if the seller's eBay registered address country is different than the buyer's registered address or delivery address. This fee is calculated as a percentage of the total amount of the order line item. - **HIGH_ITEM_NOT_AS_DESCRIBED_FEE**: This fee may apply if a seller has a high number of 'not as described' claims, and is based on a percentage of the order line item cost. - **HIGH_ITEM_NOT_AS_DESCRIBED_SHIPPING_FEE**: This fee may apply if a seller has a high number of 'not as described' claims, and is based on a percentage of the shipping cost for the order line item.<br><br><b>Note</b>: This fee is bundled with the <code>HIGH_ITEM_NOT_AS_DESCRIBED_FEE</code> and not returned separately. - **PAYMENT_PROCESSING_FEE**: This is a payment processing fee charged for each order.<br><br><b>Note</b>: This fee is bundled with the <code>FINAL_VALUE_FEE_FIXED_PER_ORDER</code> and not returned separately. - **FINAL_VALUE_SHIPPING_FEE**: This final value fee is charged to Above Standard and Top-rated sellers, and is based on a percentage of the shipping cost for the order line item. The percentage varies by eBay category.<br><br><b>Note</b>: This fee is bundled with the <code>FINAL_VALUE_FEE</code> and not returned separately. - **INSERTION_FEE**: This enumeration value indicates that the account entry is an insertion fee for a listing. - **BOLD_FEE**: This enumeration value indicates that the account entry is a listing upgrade fee or credit for a listing title in boldface font. - **FINANCE_FEE**: This enumeration value indicates that the account entry is a finance charge to the user's account. - **CATEGORY_FEATURED_FEE**: This enumeration value indicates that the account entry is a credit for a listing upgrade fee for featuring the listing on an eBay category page relevant to the item.<br><br><b>Note</b>: This feature is no longer available to most marketplaces and sellers. - **NSFCHECK_FEE**: This enumeration value indicates that the account entry is a fee charged by eBay when the seller's check does not clear due to insufficient funds. - **PROMOTIONAL_CREDIT**: This enumeration value indicates that the account entry is a promotional credit issued by eBay. - **GALLERY_FEE**: This enumeration value indicates that the account entry is a fee charged or credit issued by eBay for listing an item in the Picture Gallery. - **FEATURED_GALLERY_FEE**: This enumeration value indicates that the account entry is a fee charged or credit issued by eBay for listing an item in the Featured section at the top of the Picture Gallery page. - **RESERVE_PRICE_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit refunded to the seller for a reserve price that was set for an auction listing. - **IPIXPHOTO_FEE**: This enumeration value is no longer applicable as the iPix photo feature is no longer available on any eBay marketplace. - **LARGE_PICTURE_FEE**: This enumeration value indicates that the account entry is a fee charged by eBay for a super-sized picture in a listing. - **EBAY_STORE_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee charged or a credit issued toward the user's eBay Store. - **BUY_IT_NOW_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit issued by eBay if the seller uses the 'Buy It Now' feature on an auction listing. - **SUBTITLE_FEE**: This enumeration value indicates the account entry is a fee charged to the seller for adding a subtitle to a listing or a credit issued from eBay. - **INTERNATIONAL_LISTING_FEE**: This enumeration value indicates that the account entry is a 'cross-border trade' fee or credit. - **PRO_PACK_BUNDLE_FEE**: This enumeration value indicates the account entry is a credit towards the fee charged to the seller for using the Pro Pack Bundle feature pack. - **MARKETPLACE_RESEARCH_PRO_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a fee or a credit toward a fee for a Terapeak Research pro subscription. - **VEHICLE_LOCAL_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee or a credit toward a monthly subscription fee charged for a National Vehicle subscription. - **VEHICLE_LOCAL_INSERTION_FEE**: This enumeration value indicates that the account entry is an insertion fee or a credit for a Motors local listing. - **VALUE_PACK_BUNDLE_FEE**: This enumeration value indicates the account entry is a fee charged or a credit towards the fee charged by eBay to the seller for using the Value Pack Bundle feature pack. - **PRO_PACK_PLUS_BUNDLE_FEE**: This enumeration value indicates the account entry is a fee charged by eBay to the seller for using the Pro Pack Plus Bundle feature pack. - **GALLERY_PLUS_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit towards a fee charged by eBay for listing an item with the Gallery Plus feature. - **EBAY_MOTORS_PRO_FEE**: This enumeration value indicates that the account entry is an eBay Motors Pro fee or a credit towards an eBay Motors Pro fee. Applies to eBay Motors Pro registered dealers only. - **PRIVATE_LISTING_FEE**: This enumeration value indicates that the account entry is a fee for a private listing or a credit towards a fee charged. - **AUCTION_END_EARLY_FEE**: This enumeration value indicates that the account entry is a fee charged to the seller's account if the seller ends an auction (with bids) early. - **STORE_SUBSCRIPTION_EARLY_TERMINATION_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit toward a fee charged for early termination of an eBay Stores subscription. - **AD_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit issued for an Ad on eBay. - **EBAY_PLUS_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is an annual subscription fee charged a credit toward an annual subscription fee for an eBay Plus subscription. - **VEHICLE_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee charged a credit toward a monthly subscription fee for a National Vehicle subscription. - **CO_FUNDING_COUPON_FEE**: This enumeration value indicates that eBay is billing the seller or giving credit to the seller for a co-funding charge. - **PAYMENT_DISPUTE_FEE**: This enumeration value indicates the credit is a charge or a seller reimbursement for an eBay payment dispute fee. - **PREMIUM_AD_FEES**: This enumeration value indicates the invoice charged or the credit issued was for a Premium Ad Fee. - **VEHICLES_BASIC_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Basic Package fee. - **VEHICLES_PLUS_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Plus Package fee. - **VEHICLES_PREMIUM_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Premium Package fee. - **DEPOSIT_PROCESSING_FEE**: This fee is charged to a seller when they sell a motor vehicle and require a deposit from the buyer. - **EXPRESS_PAYOUT_FEE**: This is the fee charged by eBay when a seller requests a payout through a debit card.<br><br><b>Note</b>: If the requested payout to a debit card fails, the <code>EXPRESS_PAYOUT_FEE</code> will be credited back to the seller's account. - **TAX_DEDUCTION_AT_SOURCE**: This enumeration value indicates the account entry is the tax amount automatically deducted from a seller's payout. - **INCOME_TAX_WITHHOLDING**: This enumeration value indicates the account entry is the required income tax amount deducted from a seller's payout. - **VAT_WITHHOLDING**: This enumeration value indicates that the account entry is the required VAT amount deducted from the seller's payout. - **BANK_PAYOUT_FEE**: This enumeration value indicates that a fee is charged by eBay when a seller requests a payout through a bank account.<br><br><b>Note</b>: <code>BANK_PAYOUT_FEE</code> is only applicable for CNY sellers and when the <b>payoutInstrumentType</b> is <code>BANK</code>. - **CHARITY_DONATION**: This enumeration value indicates the charitable donations against a sale. - **REGULATORY_OPERATING_FEE**: This enumeration value indicates that a fee is charged by eBay to cover the costs associated with complying with regulatory requirements in specific marketplaces. - **OTHER_FEES**: This enumeration value may be returned if the fee type cannot be determined, or has not been classified.",
+        "description": "This enumerated type shows the fees that are automatically deducted from seller payouts. | - **BELOW_STANDARD_FEE**: This fee is charged to Below Standard sellers in addition to the <code>FINAL_VALUE_FEE</code>, and is based on a percentage of the order line item cost. - **BELOW_STANDARD_SHIPPING_FEE**: This fee is charged to Below Standard sellers in addition to the <code>FINAL_VALUE_FEE</code>, and is based on a percentage of the shipping cost for an order line item.<br><br><b>Note</b>: This fee is bundled with the <code>BELOW_STANDARD_FEE</code> and not returned separately. - **FINAL_VALUE_FEE_FIXED_PER_ORDER**: This fee is a fixed-cost fee charged by eBay for every order (regardless of how many line items are in the order). This fee can vary by country. - **FINAL_VALUE_FEE**: This final value fee is charged to Above Standard and Top-rated sellers, and is based on a percentage of the order line item cost. The percentage varies by eBay category. - **INTERNATIONAL_FEE**: This fee is an international fee associated with an order line item if the seller's eBay registered address country is different than the buyer's registered address or delivery address. This fee is calculated as a percentage of the total amount of the order line item. - **HIGH_ITEM_NOT_AS_DESCRIBED_FEE**: This fee may apply if a seller has a high number of 'not as described' claims, and is based on a percentage of the order line item cost. - **HIGH_ITEM_NOT_AS_DESCRIBED_SHIPPING_FEE**: This fee may apply if a seller has a high number of 'not as described' claims, and is based on a percentage of the shipping cost for the order line item.<br><br><b>Note</b>: This fee is bundled with the <code>HIGH_ITEM_NOT_AS_DESCRIBED_FEE</code> and not returned separately. - **PAYMENT_PROCESSING_FEE**: This is a payment processing fee charged for each order.<br><br><b>Note</b>: This fee is bundled with the <code>FINAL_VALUE_FEE_FIXED_PER_ORDER</code> and not returned separately. - **FINAL_VALUE_SHIPPING_FEE**: This final value fee is charged to Above Standard and Top-rated sellers, and is based on a percentage of the shipping cost for the order line item. The percentage varies by eBay category.<br><br><b>Note</b>: This fee is bundled with the <code>FINAL_VALUE_FEE</code> and not returned separately. - **INSERTION_FEE**: This enumeration value indicates that the account entry is an insertion fee for a listing. - **BOLD_FEE**: This enumeration value indicates that the account entry is a listing upgrade fee or credit for a listing title in boldface font. - **FINANCE_FEE**: This enumeration value indicates that the account entry is a finance charge to the user's account. - **CATEGORY_FEATURED_FEE**: This enumeration value indicates that the account entry is a credit for a listing upgrade fee for featuring the listing on an eBay category page relevant to the item.<br><br><b>Note</b>: This feature is no longer available to most marketplaces and sellers. - **NSFCHECK_FEE**: This enumeration value indicates that the account entry is a fee charged by eBay when the seller's check does not clear due to insufficient funds. - **PROMOTIONAL_CREDIT**: This enumeration value indicates that the account entry is a promotional credit issued by eBay. - **GALLERY_FEE**: This enumeration value indicates that the account entry is a fee charged or credit issued by eBay for listing an item in the Picture Gallery. - **FEATURED_GALLERY_FEE**: This enumeration value indicates that the account entry is a fee charged or credit issued by eBay for listing an item in the Featured section at the top of the Picture Gallery page. - **RESERVE_PRICE_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit refunded to the seller for a reserve price that was set for an auction listing. - **IPIXPHOTO_FEE**: This enumeration value is no longer applicable as the iPix photo feature is no longer available on any eBay marketplace. - **LARGE_PICTURE_FEE**: This enumeration value indicates that the account entry is a fee charged by eBay for a super-sized picture in a listing. - **EBAY_STORE_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee charged or a credit issued toward the user's eBay Store. - **BUY_IT_NOW_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit issued by eBay if the seller uses the 'Buy It Now' feature on an auction listing. - **SUBTITLE_FEE**: This enumeration value indicates the account entry is a fee charged to the seller for adding a subtitle to a listing or a credit issued from eBay. - **INTERNATIONAL_LISTING_FEE**: This enumeration value indicates that the account entry is a 'cross-border trade' fee or credit. - **PRO_PACK_BUNDLE_FEE**: This enumeration value indicates the account entry is a credit towards the fee charged to the seller for using the Pro Pack Bundle feature pack. - **MARKETPLACE_RESEARCH_PRO_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a fee or a credit toward a fee for a Terapeak Research pro subscription. - **VEHICLE_LOCAL_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee or a credit toward a monthly subscription fee charged for a National Vehicle subscription. - **VEHICLE_LOCAL_INSERTION_FEE**: This enumeration value indicates that the account entry is an insertion fee or a credit for a Motors local listing. - **VALUE_PACK_BUNDLE_FEE**: This enumeration value indicates the account entry is a fee charged or a credit towards the fee charged by eBay to the seller for using the Value Pack Bundle feature pack. - **PRO_PACK_PLUS_BUNDLE_FEE**: This enumeration value indicates the account entry is a fee charged by eBay to the seller for using the Pro Pack Plus Bundle feature pack. - **GALLERY_PLUS_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit towards a fee charged by eBay for listing an item with the Gallery Plus feature. - **EBAY_MOTORS_PRO_FEE**: This enumeration value indicates that the account entry is an eBay Motors Pro fee or a credit towards an eBay Motors Pro fee. Applies to eBay Motors Pro registered dealers only. - **PRIVATE_LISTING_FEE**: This enumeration value indicates that the account entry is a fee for a private listing or a credit towards a fee charged. - **AUCTION_END_EARLY_FEE**: This enumeration value indicates that the account entry is a fee charged to the seller's account if the seller ends an auction (with bids) early. - **STORE_SUBSCRIPTION_EARLY_TERMINATION_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit toward a fee charged for early termination of an eBay Stores subscription. - **AD_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit issued for an Ad on eBay. - **EBAY_PLUS_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is an annual subscription fee charged or a credit toward an annual subscription fee for an eBay Plus subscription. - **VEHICLE_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee charged or a credit toward a monthly subscription fee for a National Vehicle subscription. - **CO_FUNDING_COUPON_FEE**: This enumeration value indicates that eBay is billing the seller or giving credit to the seller for a co-funding charge. - **PAYMENT_DISPUTE_FEE**: This enumeration value indicates the credit is a charge or a seller reimbursement for an eBay payment dispute fee. - **PREMIUM_AD_FEES**: This enumeration value indicates the invoice charged or the credit issued was for a Premium Ad Fee. - **VEHICLES_BASIC_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Basic Package fee. - **VEHICLES_PLUS_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Plus Package fee. - **VEHICLES_PREMIUM_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Premium Package fee. - **DEPOSIT_PROCESSING_FEE**: This fee is charged to a seller when they sell a motor vehicle and require a deposit from the buyer. - **EXPRESS_PAYOUT_FEE**: This is the fee charged by eBay when a seller requests a payout through a debit card.<br><br><b>Note</b>: If the requested payout to a debit card fails, the <code>EXPRESS_PAYOUT_FEE</code> will be credited back to the seller's account. - **TAX_DEDUCTION_AT_SOURCE**: This enumeration value indicates the account entry is the tax amount automatically deducted from a seller's payout. - **INCOME_TAX_WITHHOLDING**: This enumeration value indicates the account entry is the required income tax amount deducted from a seller's payout. - **VAT_WITHHOLDING**: This enumeration value indicates that the account entry is the required VAT amount deducted from the seller's payout. - **BANK_PAYOUT_FEE**: This enumeration value indicates that a fee is charged by eBay when a seller requests a payout through a bank account.<br><br><b>Note</b>: <code>BANK_PAYOUT_FEE</code> is only applicable for CNY sellers and when the <b>payoutInstrumentType</b> is <code>BANK</code>. - **CHARITY_DONATION**: This enumeration value indicates the charitable donations against a sale. - **REGULATORY_OPERATING_FEE**: This enumeration value indicates that a fee is charged by eBay to cover the costs associated with complying with regulatory requirements in specific marketplaces. - **OTHER_FEES**: This enumeration value may be returned if the fee type cannot be determined, or has not been classified.",
         "enum": [
           "BELOW_STANDARD_FEE",
           "BELOW_STANDARD_SHIPPING_FEE",
@@ -2955,7 +2955,7 @@
           },
           "transactionId": {
             "type": "string",
-            "description": "This field, when combined with the <a href=\"#response.transactions.transactionType\" >transactionType</a> field, provide a unique identifier of the monetary transaction."
+            "description": "This field, when combined with the <a href=\"#response.transactions.transactionType\" >transactionType</a> field, provides a unique identifier of the monetary transaction."
           },
           "transactionMemo": {
             "type": "string",
@@ -2980,7 +2980,7 @@
         "description": "This type is the base response type of the <strong>getTransactionSummary</strong> method, and based on the filters that are used in the <strong>getTransactionSummary</strong> call URI, the response may include total count and amount of the seller's sales and credits, total count and amount of buyer refunds, and total count and amount of seller payment holds.",
         "properties": {
           "adjustmentAmount": {
-            "description": "Total adjustment amount for given payee within a specified period.",
+            "description": "Total adjustment amount for a given payee within a specified period.",
             "$ref": "#/components/schemas/Amount"
           },
           "adjustmentBookingEntry": {
@@ -2989,11 +2989,11 @@
           },
           "adjustmentCount": {
             "type": "integer",
-            "description": "Total adjustment count for given payee within a specified period.",
+            "description": "Total adjustment count for a given payee within a specified period.",
             "format": "int64"
           },
           "balanceTransferAmount": {
-            "description": "The total balance transfer amount for given payee within the specified period.",
+            "description": "The total balance transfer amount for a given payee within the specified period.",
             "$ref": "#/components/schemas/Amount"
           },
           "balanceTransferBookingEntry": {
@@ -3002,7 +3002,7 @@
           },
           "balanceTransferCount": {
             "type": "integer",
-            "description": "The total balance transfer count for given payee within the specified period.",
+            "description": "The total balance transfer count for a given payee within the specified period.",
             "format": "int64"
           },
           "creditAmount": {
@@ -3032,11 +3032,11 @@
             "format": "int64"
           },
           "loanRepaymentAmount": {
-            "description": "The sum of all <code>LOAN_REPAYMENT</code> transactions (i.e., debit and credit,) that match the input criteria.",
+            "description": "The sum of all <code>LOAN_REPAYMENT</code> transactions (i.e., debit and credit) that match the input criteria.",
             "$ref": "#/components/schemas/Amount"
           },
           "loanRepaymentBookingEntry": {
-            "description": "The enumeration value indicates whether the <code>loanRepaymentAmount</code> is a <code>DEBIT</code> against, or a <code>CREDIT</code> to, the sellers's account.",
+            "description": "The enumeration value indicates whether the <code>loanRepaymentAmount</code> is a <code>DEBIT</code> against, or a <code>CREDIT</code> to, the seller's account.",
             "$ref": "#/components/schemas/BookingEntryEnum"
           },
           "loanRepaymentCount": {
@@ -3045,7 +3045,7 @@
             "format": "int64"
           },
           "nonSaleChargeAmount": {
-            "description": "The total non-sale charge amount for given payee within a specified period.",
+            "description": "The total non-sale charge amount for a given payee within a specified period.",
             "$ref": "#/components/schemas/Amount"
           },
           "nonSaleChargeBookingEntry": {
@@ -3054,7 +3054,7 @@
           },
           "nonSaleChargeCount": {
             "type": "integer",
-            "description": "The total non-sale charge count for given payee within a specified period.",
+            "description": "The total non-sale charge count for a given payee within a specified period.",
             "format": "int64"
           },
           "onHoldAmount": {

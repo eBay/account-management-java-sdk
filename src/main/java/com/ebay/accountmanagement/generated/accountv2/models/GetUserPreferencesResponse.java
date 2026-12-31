@@ -59,7 +59,7 @@ public class GetUserPreferencesResponse implements AdditionalDataHolder, Parsabl
      */
     private Boolean offerGlobalShippingProgramPreference;
     /**
-     * This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again.
+     * This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again.
      */
     private Boolean outOfStockControlPreference;
     /**
@@ -195,7 +195,7 @@ public class GetUserPreferencesResponse implements AdditionalDataHolder, Parsabl
         return this.offerGlobalShippingProgramPreference;
     }
     /**
-     * Gets the outOfStockControlPreference property value. This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again.
+     * Gets the outOfStockControlPreference property value. This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -338,7 +338,7 @@ public class GetUserPreferencesResponse implements AdditionalDataHolder, Parsabl
         this.offerGlobalShippingProgramPreference = value;
     }
     /**
-     * Sets the outOfStockControlPreference property value. This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again.
+     * Sets the outOfStockControlPreference property value. This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again.
      * @param value Value to set for the outOfStockControlPreference property.
      */
     public void setOutOfStockControlPreference(@jakarta.annotation.Nullable final Boolean value) {

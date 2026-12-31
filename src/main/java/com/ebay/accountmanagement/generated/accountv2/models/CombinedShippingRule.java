@@ -39,7 +39,7 @@ public class CombinedShippingRule implements AdditionalDataHolder, Parsable {
      */
     private String combinedShippingRuleName;
     /**
-     * This containter defines the additional monetary charge applied for each extra item when multiple items are shipped together.
+     * This container defines the additional monetary charge applied for each extra item when multiple items are shipped together.
      */
     private Amount eachAdditionalAmount;
     /**
@@ -99,7 +99,7 @@ public class CombinedShippingRule implements AdditionalDataHolder, Parsable {
         return this.combinedShippingRuleName;
     }
     /**
-     * Gets the eachAdditionalAmount property value. This containter defines the additional monetary charge applied for each extra item when multiple items are shipped together.
+     * Gets the eachAdditionalAmount property value. This container defines the additional monetary charge applied for each extra item when multiple items are shipped together.
      * @return a {@link Amount}
      */
     @jakarta.annotation.Nullable
@@ -191,7 +191,7 @@ public class CombinedShippingRule implements AdditionalDataHolder, Parsable {
         this.combinedShippingRuleName = value;
     }
     /**
-     * Sets the eachAdditionalAmount property value. This containter defines the additional monetary charge applied for each extra item when multiple items are shipped together.
+     * Sets the eachAdditionalAmount property value. This container defines the additional monetary charge applied for each extra item when multiple items are shipped together.
      * @param value Value to set for the eachAdditionalAmount property.
      */
     public void setEachAdditionalAmount(@jakarta.annotation.Nullable final Amount value) {

@@ -51,7 +51,7 @@ public class Transactions implements AdditionalDataHolder, Parsable {
      */
     private String prev;
     /**
-     * This integer value is the total amount of monetary transactions in the result set based on the current input criteria. Based on the total number of monetary transactions that match the criteria, and on the &lt;strong&gt;limit&lt;/strong&gt; and &lt;strong&gt;offset&lt;/strong&gt; values, there may be additional pages in the results set.
+     * This integer value is the total number of monetary transactions in the result set based on the current input criteria. Based on the total number of monetary transactions that match the criteria, and on the &lt;strong&gt;limit&lt;/strong&gt; and &lt;strong&gt;offset&lt;/strong&gt; values, there may be additional pages in the results set.
      */
     private Long total;
     /**
@@ -139,7 +139,7 @@ public class Transactions implements AdditionalDataHolder, Parsable {
         return this.prev;
     }
     /**
-     * Gets the total property value. This integer value is the total amount of monetary transactions in the result set based on the current input criteria. Based on the total number of monetary transactions that match the criteria, and on the &lt;strong&gt;limit&lt;/strong&gt; and &lt;strong&gt;offset&lt;/strong&gt; values, there may be additional pages in the results set.
+     * Gets the total property value. This integer value is the total number of monetary transactions in the result set based on the current input criteria. Based on the total number of monetary transactions that match the criteria, and on the &lt;strong&gt;limit&lt;/strong&gt; and &lt;strong&gt;offset&lt;/strong&gt; values, there may be additional pages in the results set.
      * @return a {@link Long}
      */
     @jakarta.annotation.Nullable
@@ -212,7 +212,7 @@ public class Transactions implements AdditionalDataHolder, Parsable {
         this.prev = value;
     }
     /**
-     * Sets the total property value. This integer value is the total amount of monetary transactions in the result set based on the current input criteria. Based on the total number of monetary transactions that match the criteria, and on the &lt;strong&gt;limit&lt;/strong&gt; and &lt;strong&gt;offset&lt;/strong&gt; values, there may be additional pages in the results set.
+     * Sets the total property value. This integer value is the total number of monetary transactions in the result set based on the current input criteria. Based on the total number of monetary transactions that match the criteria, and on the &lt;strong&gt;limit&lt;/strong&gt; and &lt;strong&gt;offset&lt;/strong&gt; values, there may be additional pages in the results set.
      * @param value Value to set for the total property.
      */
     public void setTotal(@jakarta.annotation.Nullable final Long value) {

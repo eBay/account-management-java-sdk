@@ -43,7 +43,7 @@ public class Charge implements AdditionalDataHolder, Parsable {
      */
     private Amount chargeNetAmount;
     /**
-     * The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to has an INR inquiry filed against the order.
+     * The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to an INR inquiry filed against the order.
      */
     private String inquiryId;
     /**
@@ -128,7 +128,7 @@ public class Charge implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the inquiryId property value. The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to has an INR inquiry filed against the order.
+     * Gets the inquiryId property value. The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to an INR inquiry filed against the order.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -212,7 +212,7 @@ public class Charge implements AdditionalDataHolder, Parsable {
         this.chargeNetAmount = value;
     }
     /**
-     * Sets the inquiryId property value. The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to has an INR inquiry filed against the order.
+     * Sets the inquiryId property value. The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to an INR inquiry filed against the order.
      * @param value Value to set for the inquiryId property.
      */
     public void setInquiryId(@jakarta.annotation.Nullable final String value) {

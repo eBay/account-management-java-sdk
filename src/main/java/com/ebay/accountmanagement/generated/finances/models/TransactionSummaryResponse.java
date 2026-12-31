@@ -31,7 +31,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
      */
     private Map<String, Object> additionalData;
     /**
-     * Total adjustment amount for given payee within a specified period.
+     * Total adjustment amount for a given payee within a specified period.
      */
     private Amount adjustmentAmount;
     /**
@@ -39,11 +39,11 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
      */
     private BookingEntryEnum adjustmentBookingEntry;
     /**
-     * Total adjustment count for given payee within a specified period.
+     * Total adjustment count for a given payee within a specified period.
      */
     private Long adjustmentCount;
     /**
-     * The total balance transfer amount for given payee within the specified period.
+     * The total balance transfer amount for a given payee within the specified period.
      */
     private Amount balanceTransferAmount;
     /**
@@ -51,7 +51,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
      */
     private BookingEntryEnum balanceTransferBookingEntry;
     /**
-     * The total balance transfer count for given payee within the specified period.
+     * The total balance transfer count for a given payee within the specified period.
      */
     private Long balanceTransferCount;
     /**
@@ -79,11 +79,11 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
      */
     private Long disputeCount;
     /**
-     * The sum of all &lt;code&gt;LOAN_REPAYMENT&lt;/code&gt; transactions (i.e., debit and credit,) that match the input criteria.
+     * The sum of all &lt;code&gt;LOAN_REPAYMENT&lt;/code&gt; transactions (i.e., debit and credit) that match the input criteria.
      */
     private Amount loanRepaymentAmount;
     /**
-     * The enumeration value indicates whether the &lt;code&gt;loanRepaymentAmount&lt;/code&gt; is a &lt;code&gt;DEBIT&lt;/code&gt; against, or a &lt;code&gt;CREDIT&lt;/code&gt; to, the sellers&apos;s account.
+     * The enumeration value indicates whether the &lt;code&gt;loanRepaymentAmount&lt;/code&gt; is a &lt;code&gt;DEBIT&lt;/code&gt; against, or a &lt;code&gt;CREDIT&lt;/code&gt; to, the seller&apos;s account.
      */
     private BookingEntryEnum loanRepaymentBookingEntry;
     /**
@@ -91,7 +91,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
      */
     private Long loanRepaymentCount;
     /**
-     * The total non-sale charge amount for given payee within a specified period.
+     * The total non-sale charge amount for a given payee within a specified period.
      */
     private Amount nonSaleChargeAmount;
     /**
@@ -99,7 +99,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
      */
     private BookingEntryEnum nonSaleChargeBookingEntry;
     /**
-     * The total non-sale charge count for given payee within a specified period.
+     * The total non-sale charge count for a given payee within a specified period.
      */
     private Long nonSaleChargeCount;
     /**
@@ -199,7 +199,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         return this.additionalData;
     }
     /**
-     * Gets the adjustmentAmount property value. Total adjustment amount for given payee within a specified period.
+     * Gets the adjustmentAmount property value. Total adjustment amount for a given payee within a specified period.
      * @return a {@link Amount}
      */
     @jakarta.annotation.Nullable
@@ -215,7 +215,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         return this.adjustmentBookingEntry;
     }
     /**
-     * Gets the adjustmentCount property value. Total adjustment count for given payee within a specified period.
+     * Gets the adjustmentCount property value. Total adjustment count for a given payee within a specified period.
      * @return a {@link Long}
      */
     @jakarta.annotation.Nullable
@@ -223,7 +223,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         return this.adjustmentCount;
     }
     /**
-     * Gets the balanceTransferAmount property value. The total balance transfer amount for given payee within the specified period.
+     * Gets the balanceTransferAmount property value. The total balance transfer amount for a given payee within the specified period.
      * @return a {@link Amount}
      */
     @jakarta.annotation.Nullable
@@ -239,7 +239,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         return this.balanceTransferBookingEntry;
     }
     /**
-     * Gets the balanceTransferCount property value. The total balance transfer count for given payee within the specified period.
+     * Gets the balanceTransferCount property value. The total balance transfer count for a given payee within the specified period.
      * @return a {@link Long}
      */
     @jakarta.annotation.Nullable
@@ -340,7 +340,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         return deserializerMap;
     }
     /**
-     * Gets the loanRepaymentAmount property value. The sum of all &lt;code&gt;LOAN_REPAYMENT&lt;/code&gt; transactions (i.e., debit and credit,) that match the input criteria.
+     * Gets the loanRepaymentAmount property value. The sum of all &lt;code&gt;LOAN_REPAYMENT&lt;/code&gt; transactions (i.e., debit and credit) that match the input criteria.
      * @return a {@link Amount}
      */
     @jakarta.annotation.Nullable
@@ -348,7 +348,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         return this.loanRepaymentAmount;
     }
     /**
-     * Gets the loanRepaymentBookingEntry property value. The enumeration value indicates whether the &lt;code&gt;loanRepaymentAmount&lt;/code&gt; is a &lt;code&gt;DEBIT&lt;/code&gt; against, or a &lt;code&gt;CREDIT&lt;/code&gt; to, the sellers&apos;s account.
+     * Gets the loanRepaymentBookingEntry property value. The enumeration value indicates whether the &lt;code&gt;loanRepaymentAmount&lt;/code&gt; is a &lt;code&gt;DEBIT&lt;/code&gt; against, or a &lt;code&gt;CREDIT&lt;/code&gt; to, the seller&apos;s account.
      * @return a {@link BookingEntryEnum}
      */
     @jakarta.annotation.Nullable
@@ -364,7 +364,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         return this.loanRepaymentCount;
     }
     /**
-     * Gets the nonSaleChargeAmount property value. The total non-sale charge amount for given payee within a specified period.
+     * Gets the nonSaleChargeAmount property value. The total non-sale charge amount for a given payee within a specified period.
      * @return a {@link Amount}
      */
     @jakarta.annotation.Nullable
@@ -380,7 +380,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         return this.nonSaleChargeBookingEntry;
     }
     /**
-     * Gets the nonSaleChargeCount property value. The total non-sale charge count for given payee within a specified period.
+     * Gets the nonSaleChargeCount property value. The total non-sale charge count for a given payee within a specified period.
      * @return a {@link Long}
      */
     @jakarta.annotation.Nullable
@@ -583,7 +583,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         this.additionalData = value;
     }
     /**
-     * Sets the adjustmentAmount property value. Total adjustment amount for given payee within a specified period.
+     * Sets the adjustmentAmount property value. Total adjustment amount for a given payee within a specified period.
      * @param value Value to set for the adjustmentAmount property.
      */
     public void setAdjustmentAmount(@jakarta.annotation.Nullable final Amount value) {
@@ -597,14 +597,14 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         this.adjustmentBookingEntry = value;
     }
     /**
-     * Sets the adjustmentCount property value. Total adjustment count for given payee within a specified period.
+     * Sets the adjustmentCount property value. Total adjustment count for a given payee within a specified period.
      * @param value Value to set for the adjustmentCount property.
      */
     public void setAdjustmentCount(@jakarta.annotation.Nullable final Long value) {
         this.adjustmentCount = value;
     }
     /**
-     * Sets the balanceTransferAmount property value. The total balance transfer amount for given payee within the specified period.
+     * Sets the balanceTransferAmount property value. The total balance transfer amount for a given payee within the specified period.
      * @param value Value to set for the balanceTransferAmount property.
      */
     public void setBalanceTransferAmount(@jakarta.annotation.Nullable final Amount value) {
@@ -618,7 +618,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         this.balanceTransferBookingEntry = value;
     }
     /**
-     * Sets the balanceTransferCount property value. The total balance transfer count for given payee within the specified period.
+     * Sets the balanceTransferCount property value. The total balance transfer count for a given payee within the specified period.
      * @param value Value to set for the balanceTransferCount property.
      */
     public void setBalanceTransferCount(@jakarta.annotation.Nullable final Long value) {
@@ -667,14 +667,14 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         this.disputeCount = value;
     }
     /**
-     * Sets the loanRepaymentAmount property value. The sum of all &lt;code&gt;LOAN_REPAYMENT&lt;/code&gt; transactions (i.e., debit and credit,) that match the input criteria.
+     * Sets the loanRepaymentAmount property value. The sum of all &lt;code&gt;LOAN_REPAYMENT&lt;/code&gt; transactions (i.e., debit and credit) that match the input criteria.
      * @param value Value to set for the loanRepaymentAmount property.
      */
     public void setLoanRepaymentAmount(@jakarta.annotation.Nullable final Amount value) {
         this.loanRepaymentAmount = value;
     }
     /**
-     * Sets the loanRepaymentBookingEntry property value. The enumeration value indicates whether the &lt;code&gt;loanRepaymentAmount&lt;/code&gt; is a &lt;code&gt;DEBIT&lt;/code&gt; against, or a &lt;code&gt;CREDIT&lt;/code&gt; to, the sellers&apos;s account.
+     * Sets the loanRepaymentBookingEntry property value. The enumeration value indicates whether the &lt;code&gt;loanRepaymentAmount&lt;/code&gt; is a &lt;code&gt;DEBIT&lt;/code&gt; against, or a &lt;code&gt;CREDIT&lt;/code&gt; to, the seller&apos;s account.
      * @param value Value to set for the loanRepaymentBookingEntry property.
      */
     public void setLoanRepaymentBookingEntry(@jakarta.annotation.Nullable final BookingEntryEnum value) {
@@ -688,7 +688,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         this.loanRepaymentCount = value;
     }
     /**
-     * Sets the nonSaleChargeAmount property value. The total non-sale charge amount for given payee within a specified period.
+     * Sets the nonSaleChargeAmount property value. The total non-sale charge amount for a given payee within a specified period.
      * @param value Value to set for the nonSaleChargeAmount property.
      */
     public void setNonSaleChargeAmount(@jakarta.annotation.Nullable final Amount value) {
@@ -702,7 +702,7 @@ public class TransactionSummaryResponse implements AdditionalDataHolder, Parsabl
         this.nonSaleChargeBookingEntry = value;
     }
     /**
-     * Sets the nonSaleChargeCount property value. The total non-sale charge count for given payee within a specified period.
+     * Sets the nonSaleChargeCount property value. The total non-sale charge count for a given payee within a specified period.
      * @param value Value to set for the nonSaleChargeCount property.
      */
     public void setNonSaleChargeCount(@jakarta.annotation.Nullable final Long value) {
